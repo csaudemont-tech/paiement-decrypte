@@ -95,6 +95,12 @@
     color:var(--ink-soft);text-decoration:none;
   }
   .home-link:hover,.home-link:focus{color:var(--cobalt)}
+  .teaser .next-ep{
+    display:block;box-sizing:border-box;margin-top:14px;padding:13px 16px;
+    border-radius:10px;background:var(--cobalt);color:#fff;font-weight:600;
+    font-size:14px;text-align:center;text-decoration:none;
+  }
+  .teaser .next-ep:hover,.teaser .next-ep:focus{background:#153A9E}
   .kicker{
     font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:.12em;
     text-transform:uppercase;color:var(--cobalt);margin-bottom:10px;
@@ -494,6 +500,7 @@
       <div class="teaser">
         <div class="kicker">Prochain épisode</div>
         <b>S1 · E09 · Le chargeback</b> – Le commerçant a été payé. Un paiement peut pourtant revenir en arrière des mois plus tard, et ce n'est pas lui qui décide si sa défense tient.
+        <a class="cta next-ep" href="/episodes/s1e09.html">Commencer E09 · Le chargeback</a>
         <form id="ep-signup" novalidate>
           <input type="email" name="email_address" placeholder="votre@email.fr" required autocomplete="email" inputmode="email">
           <button type="submit">Recevoir E09</button>

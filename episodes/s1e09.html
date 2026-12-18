@@ -1,0 +1,692 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<!-- SLOT:META - remplacer s1e09 (ex. s1e03), S1 · E09 (ex. S1 · E03), Le chargeback, les 2 descriptions -->
+<title>S1 · E09 · Le chargeback</title>
+<meta name="description" content="Comment un chargeback reprend l'argent au commerçant, pourquoi c'est à lui de prouver, quand le réseau tranche, et ce qui sépare un droit prévu par la loi d'une règle de réseau. Micro-formation paiement, 5 minutes, avec quiz.">
+<link rel="canonical" href="https://paiement-decrypte.fr/episodes/s1e09.html">
+<link rel="alternate" hreflang="fr" href="https://paiement-decrypte.fr/episodes/s1e09.html">
+<link rel="alternate" hreflang="en" href="https://paiement-decrypte.fr/en/episodes/s1e09.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Paiement Décrypté">
+<meta property="og:locale" content="fr_FR">
+<meta property="og:url" content="https://paiement-decrypte.fr/episodes/s1e09.html">
+<meta property="og:title" content="S1 · E09 · Le chargeback – Paiement Décrypté">
+<meta property="og:description" content="Le commerçant a été payé, la banque du client peut pourtant reprendre l'argent des mois plus tard. Le chargeback en 5 minutes, avec quiz.">
+<meta property="og:image" content="https://paiement-decrypte.fr/assets/og-fr.png">
+<meta property="og:image:width" content="2400">
+<meta property="og:image:height" content="1254">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://paiement-decrypte.fr/assets/og-fr.png">
+<link rel="icon" type="image/svg+xml" href="../assets/favicon.svg">
+
+<style>
+  @font-face{font-family:'Bricolage Grotesque';src:url('../assets/fonts/bricolage-grotesque-var.woff2') format('woff2');font-weight:200 800;font-display:swap}
+  @font-face{font-family:'Instrument Sans';src:url('../assets/fonts/instrument-sans-var.woff2') format('woff2');font-weight:400 700;font-display:swap}
+  @font-face{font-family:'JetBrains Mono';src:url('../assets/fonts/jetbrains-mono-var.woff2') format('woff2');font-weight:100 800;font-display:swap}
+  :root{
+    --bg:#F2F4F8;
+    --ink:#0E1B2C;
+    --ink-soft:#4A5A70;
+    --cobalt:#1F4FD8;
+    --cobalt-deep:#153A9E;
+    --mint:#17B587;
+    --coral:#E85C4A;
+    --line:#D8DEE9;
+    --card:#FFFFFF;
+    --radius:18px;
+  }
+  *{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  html{height:100%}
+  body{min-height:100%}
+  body{
+    font-family:'Instrument Sans',system-ui,sans-serif;
+    background:var(--bg);
+    color:var(--ink);
+    display:flex;justify-content:center;
+    line-height:1.5;
+  }
+  .app{
+    width:100%;max-width:480px;min-height:100dvh;
+    display:flex;flex-direction:column;
+    padding:16px 20px calc(20px + env(safe-area-inset-bottom));
+  }
+
+  /* ---------- Progress ---------- */
+  .topbar{display:flex;align-items:center;gap:14px;margin-bottom:18px;min-height:28px}
+  .eyebrow{
+    font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:.08em;
+    color:var(--ink-soft);white-space:nowrap;
+  }
+  .segments{display:flex;gap:6px;flex:1}
+  .seg{
+    height:6px;flex:1;border-radius:3px;background:var(--line);
+    transition:background .35s ease;
+  }
+  .seg.done{background:var(--cobalt)}
+  .seg.now{background:linear-gradient(90deg,var(--cobalt),var(--mint));animation:segpulse 1.6s ease infinite}
+  @keyframes segpulse{0%,100%{opacity:1}50%{opacity:.55}}
+  .streak{
+    font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:.05em;
+    color:var(--mint);white-space:nowrap;display:none;
+  }
+  .streak.on{display:block;animation:pop .3s ease}
+  @keyframes pop{from{transform:scale(.6)}to{transform:none}}
+
+  /* ---------- Écrans ---------- */
+  .screen{flex:1;display:none;flex-direction:column;animation:slideIn .32s ease}
+  .screen.active{display:flex}
+  @keyframes slideIn{from{opacity:0;transform:translateX(24px)}to{opacity:1;transform:none}}
+  @media (prefers-reduced-motion:reduce){
+    .screen,.streak.on,.seg.now,.sheet,.opt.correct,.opt.wrong{animation:none !important;transition:none !important}
+  }
+
+  h1{
+    font-family:'Bricolage Grotesque',sans-serif;font-weight:800;
+    font-size:clamp(30px,8vw,38px);line-height:1.08;letter-spacing:-.01em;
+  }
+  h2{
+    font-family:'Bricolage Grotesque',sans-serif;font-weight:700;
+    font-size:22px;line-height:1.15;margin-bottom:12px;
+  }
+  .home-link{
+    display:inline-block;margin-bottom:14px;font-size:13px;
+    color:var(--ink-soft);text-decoration:none;
+  }
+  .home-link:hover,.home-link:focus{color:var(--cobalt)}
+  .kicker{
+    font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:.12em;
+    text-transform:uppercase;color:var(--cobalt);margin-bottom:10px;
+  }
+  p{color:var(--ink-soft);font-size:15.5px}
+  p + p{margin-top:10px}
+  p strong{color:var(--ink);font-weight:600}
+
+  /* ---------- Cover ---------- */
+  .cover{justify-content:space-between}
+  .cover-meta{
+    display:flex;gap:18px;margin-top:18px;
+    font-family:'JetBrains Mono',monospace;font-size:12px;color:var(--ink-soft);
+  }
+  .cover-meta span b{color:var(--ink);font-weight:600}
+
+  /* ---------- Cartes concept ---------- */
+  .concept-card{
+    background:var(--card);border-radius:var(--radius);
+    padding:22px;border:1px solid var(--line);
+    box-shadow:0 2px 10px rgba(14,27,44,.05);
+  }
+  .keyfact{
+    margin-top:16px;padding:14px 16px;border-radius:12px;
+    background:#EDF1FB;border-left:3px solid var(--cobalt);
+    font-size:14.5px;color:var(--ink);
+  }
+  .keyfact b{font-weight:600}
+  /* ---------- Moment interactif : choix / révélation ---------- */
+  .bet{
+    background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+    padding:18px 16px 14px;margin-top:14px;
+  }
+  .bet-round{
+    font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:.12em;
+    text-transform:uppercase;color:var(--cobalt);margin-bottom:8px;
+  }
+  .bet-decor{font-size:14.5px;color:var(--ink);margin-bottom:12px}
+  .bet-q{
+    font-family:'Bricolage Grotesque',sans-serif;font-weight:700;font-size:17px;
+    line-height:1.25;margin-bottom:14px;color:var(--ink);
+  }
+  .pick{display:flex;flex-direction:column;gap:10px;margin:0 0 4px}
+  .pick-opt{
+    text-align:left;min-height:48px;padding:12px 14px;border-radius:12px;border:1.5px solid var(--line);
+    background:var(--card);font-family:inherit;font-size:14.5px;line-height:1.35;font-weight:500;
+    color:var(--ink);cursor:pointer;transition:border-color .2s,opacity .25s,background .2s;
+  }
+  .pick-opt:not(:disabled):active{border-color:var(--cobalt);background:#EDF1FB}
+  .pick-opt.right{border-color:var(--mint);background:#E9F8F2}
+  .pick-opt.wrong{border-color:var(--coral);background:#FCEEEB}
+  .pick-opt.dim{opacity:.45}
+  .pick-opt:disabled{cursor:default}
+  .rev + .rev{margin-top:8px}
+  .rev-ok{color:#0C6B4E}
+  .flow-caption{
+    margin-top:12px;min-height:66px;padding:12px 14px;border-radius:12px;
+    background:#EDF1FB;border-left:3px solid var(--cobalt);
+    font-size:14.5px;line-height:1.5;color:var(--ink);text-align:left;
+  }
+  .flow-caption b{color:var(--cobalt-deep)}
+  .flow-btn{
+    margin-top:10px;width:100%;padding:12px;border-radius:12px;border:1.5px solid var(--cobalt);
+    background:transparent;color:var(--cobalt);font-family:inherit;font-weight:600;font-size:14.5px;
+    cursor:pointer;
+  }
+  .flow-btn:active{background:#EDF1FB;transform:scale(.98)}
+  .flow-btn:disabled{opacity:.4;cursor:default}
+
+  /* ---------- Quiz ---------- */
+  .qnum{
+    font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:.12em;
+    color:var(--ink-soft);margin-bottom:8px;
+  }
+  .question{font-family:'Bricolage Grotesque',sans-serif;font-weight:700;font-size:19px;line-height:1.25;margin-bottom:16px}
+  .options{display:flex;flex-direction:column;gap:10px}
+  .opt{
+    text-align:left;padding:14px 16px;border-radius:12px;border:1.5px solid var(--line);
+    background:var(--card);font-family:inherit;font-size:14.5px;color:var(--ink);
+    cursor:pointer;transition:border-color .2s, background .2s, transform .1s;
+  }
+  .opt:not(:disabled):active{border-color:var(--cobalt);transform:scale(.98)}
+  .opt.correct{border-color:var(--mint);background:#E9F8F2;animation:popIn .35s ease}
+  .opt.wrong{border-color:var(--coral);background:#FCEEEB;animation:shake .3s ease}
+  @keyframes popIn{0%{transform:scale(1)}45%{transform:scale(1.04)}100%{transform:scale(1)}}
+  @keyframes shake{0%,100%{transform:none}30%{transform:translateX(-4px)}60%{transform:translateX(4px)}}
+  .opt:disabled{cursor:default}
+
+  /* ---------- Feedback sheet (façon Duolingo) ---------- */
+  .sheet{
+    position:fixed;left:0;right:0;bottom:0;z-index:50;
+    display:flex;justify-content:center;pointer-events:none;
+    transform:translateY(110%);transition:transform .32s cubic-bezier(.2,.9,.3,1);
+  }
+  .sheet.show{transform:none;pointer-events:auto}
+  .sheet-inner{
+    width:100%;max-width:480px;border-radius:20px 20px 0 0;
+    padding:20px 20px calc(20px + env(safe-area-inset-bottom));
+    box-shadow:0 -8px 30px rgba(14,27,44,.18);
+  }
+  .sheet.good .sheet-inner{background:#E9F8F2}
+  .sheet.bad .sheet-inner{background:#FCEEEB}
+  .sheet-title{
+    font-family:'Bricolage Grotesque',sans-serif;font-weight:800;font-size:20px;
+    display:flex;align-items:center;gap:8px;margin-bottom:6px;
+  }
+  .sheet.good .sheet-title{color:#0C6B4E}
+  .sheet.bad .sheet-title{color:#9C3527}
+  .sheet-text{font-size:14px;line-height:1.5}
+  .sheet.good .sheet-text{color:#0C6B4E}
+  .sheet.bad .sheet-text{color:#9C3527}
+  .sheet-text b{font-weight:600}
+  .sheet .cta{margin-top:16px}
+  .sheet.good .cta{background:var(--mint)}
+  .sheet.bad .cta{background:var(--coral)}
+
+  /* ---------- Recap / score ---------- */
+  .score-big{
+    font-family:'Bricolage Grotesque',sans-serif;font-weight:800;font-size:56px;
+    line-height:1;margin:10px 0 4px;
+  }
+  .score-label{font-family:'JetBrains Mono',monospace;font-size:12px;color:var(--ink-soft);letter-spacing:.08em}
+  .stats{
+    display:flex;gap:10px;margin-top:18px;
+  }
+  .stat{
+    flex:1;background:var(--card);border:1px solid var(--line);border-radius:12px;
+    padding:12px 8px;text-align:center;
+  }
+  .stat b{font-family:'Bricolage Grotesque',sans-serif;font-size:20px;font-weight:800;display:block}
+  .stat span{font-family:'JetBrains Mono',monospace;font-size:10px;letter-spacing:.08em;color:var(--ink-soft)}
+  .recap-list{margin-top:16px;display:flex;flex-direction:column;gap:10px}
+  .recap-item{
+    background:var(--card);border:1px solid var(--line);border-radius:12px;
+    padding:13px 15px;font-size:14px;color:var(--ink);display:flex;gap:10px;
+  }
+  .recap-item::before{content:"→";color:var(--cobalt);font-weight:700;flex-shrink:0}
+  .recap-item.ok::before{content:"✓";color:var(--mint)}
+  .recap-item.ko::before{content:"✗";color:var(--coral)}
+  .teaser{
+    margin-top:20px;padding:15px 16px;border-radius:12px;background:#0E1B2C;color:#C9D4E4;
+    font-size:13.5px;
+  }
+  .teaser b{color:#fff}
+  .teaser .kicker{color:#7FA0F0;margin-bottom:6px}
+  .teaser form{display:flex;gap:8px;margin-top:14px}
+  .teaser input{
+    flex:1;min-width:0;font:inherit;font-size:14px;padding:11px 14px;border-radius:10px;
+    border:1px solid #33445C;background:#16283F;color:#fff;outline:none;
+  }
+  .teaser input::placeholder{color:#7286A0}
+  .teaser input:focus{border-color:var(--mint)}
+  .teaser form button{
+    font:inherit;font-weight:600;font-size:14px;color:var(--ink);
+    background:var(--mint);border:0;border-radius:10px;padding:11px 14px;cursor:pointer;white-space:nowrap;
+  }
+  .teaser form button:disabled{opacity:.6}
+  .teaser .sub-note{font-size:11.5px;color:#7286A0;margin-top:8px}
+  .suggest{margin-top:18px;text-align:center;font-size:13px;line-height:1.5;color:var(--ink-soft)}
+  .suggest a{color:var(--cobalt);font-weight:600;text-decoration:none;border-bottom:1px solid rgba(31,79,216,.35)}
+  .teaser .sub-ok{display:none;margin-top:10px;font-weight:600;color:var(--mint);font-size:13.5px}
+  .teaser .sub-ok.show{display:block}
+
+  /* ---------- Bloc voix : « Ce qu'on entend » / « Ce qui compte vraiment » / « Mon avis »
+       OBLIGATOIRE, exactement 1 par épisode. Voir references/quiz-et-terrain.md ---------- */
+  .voix{
+    margin-top:16px;padding:14px 16px;border-radius:12px;
+    background:#FDF3F1;border-left:3px solid var(--coral);
+    font-size:14.5px;color:var(--ink);
+  }
+  .voix .voix-kicker{
+    font-family:'JetBrains Mono',monospace;font-size:10px;letter-spacing:.12em;
+    text-transform:uppercase;color:var(--coral);margin-bottom:6px;
+  }
+
+  /* ---------- Confetti (sans faute) ---------- */
+  .confetti{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:60}
+  .confetti i{
+    position:absolute;top:-12px;width:8px;height:12px;opacity:.95;border-radius:2px;
+    animation:fall 2.6s ease-in forwards;
+  }
+  @keyframes fall{
+    to{transform:translateY(105vh) rotate(540deg);opacity:.7}
+  }
+
+  /* ---------- CTA bas ---------- */
+  .cta-zone{margin-top:auto;padding-top:22px}
+  .cta{
+    width:100%;padding:16px;border:none;border-radius:14px;
+    background:var(--cobalt);color:#fff;font-family:'Instrument Sans',sans-serif;
+    font-weight:600;font-size:16px;cursor:pointer;
+    transition:opacity .2s, background .2s, transform .1s;
+  }
+  .cta:disabled{opacity:.35;cursor:default}
+  .cta:not(:disabled):active{background:var(--cobalt-deep);transform:scale(.98)}
+  .cta.ghost{background:transparent;color:var(--cobalt);border:1.5px solid var(--cobalt);margin-top:10px}
+  .cta.ghost:not(:disabled):active{background:#EDF1FB}
+</style>
+</head>
+<body data-ep="s1e09">
+<div class="app">
+
+  <div class="topbar" id="topbar" style="visibility:hidden">
+    <span class="eyebrow">S1 · E09</span>
+    <div class="segments" id="segments"></div>
+    <span class="streak" id="streak"></span>
+  </div>
+
+  <!-- ============ COVER ============ -->
+  <section class="screen cover active" data-step="cover">
+    <div>
+      <a class="home-link" href="/#formation">← Tous les épisodes</a>
+      <div class="kicker">Micro-formation · Saison 1 · Épisode 9</div>
+      <h1 style="margin-top:18px">Le chargeback</h1>
+      <p style="margin-top:14px;font-size:16.5px">Le commerçant a été payé. Des mois plus tard, la banque du client peut reprendre l'argent. Pour le garder, le commerçant doit prouver qu'il est dans son droit, et ce n'est pas lui qui juge.</p>
+      <div class="cover-meta">
+        <span><b>5 min</b> · lecture</span>
+        <span><b>4</b> concepts</span>
+        <span><b>4</b> quiz</span>
+      </div>
+    </div>
+    <div class="cta-zone">
+      <button class="cta" onclick="start()">Commencer</button>
+      <button class="cta ghost" id="resumebtn" style="display:none"></button>
+    </div>
+  </section>
+
+  <!-- ============ CONCEPT 1 ============ -->
+  <section class="screen" data-step="1">
+    <div class="concept-card">
+      <div class="kicker">Concept 1 / 4</div>
+      <h2>L'argent repris au commerçant</h2>
+      <p>Le chargeback (rétrofacturation) inverse un paiement. L'émetteur l'impose à l'acquéreur, par le réseau, sur un paiement que son client conteste. L'émetteur recrédite son client et débite l'acquéreur, qui débite à son tour le commerçant. Il se distingue d'un remboursement qui est une opération décidée par le commerçant.</p>
+      <p>Chaque chargeback porte un motif. Les motifs se rangent en quatre familles : fraude, autorisation, erreur de traitement, litige commercial. Le motif fixe les preuves recevables et les délais de chaque étape.</p>
+      <div class="keyfact"><b>À retenir&nbsp;:</b> l'argent rendu au porteur est repris au commerçant, en bout de chaîne. S'il n'y a plus de commerçant, l'acquéreur paie : on l'a vu à l'épisode 5.</div>
+    </div>
+    <div class="cta-zone"><button class="cta" onclick="go(2)">Vérifier que c'est acquis</button></div>
+  </section>
+
+  <!-- ============ QUIZ 1 ============ -->
+  <section class="screen" data-step="2">
+    <div class="qnum">QUIZ 1 / 4</div>
+    <div class="question">Une cliente obtient de sa banque le remboursement d'une commande de 180 € jamais livrée. Le site marchand, lui, n'a rien remboursé. D'où vient, au bout du compte, l'argent qu'elle récupère ?</div>
+    <div class="options" data-quiz="0" data-answer="2" data-next="3">
+      <button class="opt">De sa banque, qui fait un geste pour garder une bonne cliente</button>
+      <button class="opt">De l'assurance attachée à sa carte</button>
+      <button class="opt">Du compte du site marchand</button>
+      <button class="opt">Du réseau de cartes, qui garantit les achats en ligne</button>
+    </div>
+  </section>
+
+  <!-- ============ CONCEPT 2 + MOMENT INTERACTIF ============ -->
+  <section class="screen" data-step="3">
+    <div class="concept-card" style="padding-bottom:16px">
+      <div class="kicker">Concept 2 / 4 · La défense du commerçant</div>
+      <h2>La preuve change de camp</h2>
+      <p>Le porteur conteste auprès de sa banque, en général dans les 120 jours. L'émetteur ouvre le chargeback à partir de la contestation de son client et d'un motif. C'est alors au commerçant de se défendre : il doit répondre avec des preuves, par son acquéreur.</p>
+    </div>
+    <div class="bet" id="dossier">
+      <div class="bet-round" id="round-kicker">Manche 1 / 2</div>
+      <p class="bet-decor" id="round-decor">Commande en ligne de 180 €. Motif du chargeback : « marchandise non reçue ». Le commerçant a quatre preuves sous la main. Son acquéreur lui demande la plus solide.</p>
+      <div class="bet-q" id="round-q">Laquelle fait tomber ce chargeback ?</div>
+      <div class="pick col" id="pick">
+        <button class="pick-opt" data-k="0">La facture</button>
+        <button class="pick-opt" data-k="1">Les conditions générales de vente acceptées au paiement</button>
+        <button class="pick-opt" data-k="2">Le suivi du colis, livré à l'adresse de la commande</button>
+        <button class="pick-opt" data-k="3">La trace d'authentification 3-D Secure du paiement</button>
+      </div>
+      <div class="flow-caption" id="betcap" aria-live="polite">Choisissez une preuve, la réponse s'affiche au clic.</div>
+      <button class="flow-btn" id="round2btn" style="display:none">Même dossier, autre motif ›</button>
+      <div class="keyfact" id="betfact" style="display:none"><b>À retenir&nbsp;:</b> même dossier, deux motifs, deux preuves différentes : la preuve qui gagne est celle qui répond au motif. Un dossier qui va jusqu'à l'arbitrage peut se conclure près d'un an après la vente.</div>
+    </div>
+    <div class="cta-zone"><button class="cta" id="next-bet" disabled onclick="go(4)">Continuer</button></div>
+  </section>
+
+  <!-- ============ QUIZ 2 ============ -->
+  <section class="screen" data-step="4">
+    <div class="qnum">QUIZ 2 / 4</div>
+    <div class="question">Une vente en ligne a lieu : livrée et payée. Sept mois plus tard, son acquéreur lui annonce qu'il a perdu l'arbitrage et que la somme de la vente sera prélevée. Est-ce possible ?</div>
+    <div class="options" data-quiz="1" data-answer="1" data-next="5">
+      <button class="opt">Non : au-delà de 120 jours, plus aucune contestation n'est recevable</button>
+      <button class="opt">Oui : 120 jours pour contester, pas pour conclure</button>
+      <button class="opt">Non : une vente réglée au commerçant lui est définitivement acquise</button>
+      <button class="opt">Oui, mais seulement si le motif est une fraude</button>
+    </div>
+  </section>
+
+  <!-- ============ CONCEPT 3 ============ -->
+  <section class="screen" data-step="5">
+    <div class="concept-card">
+      <div class="kicker">Concept 3 / 4</div>
+      <h2>Pourquoi le magasin y échappe presque</h2>
+      <p>Sur un motif de fraude, on ne cherche pas qui a raison, mais qui pouvait empêcher la fraude. Quand la carte a été lue par sa puce et vérifiée par son code, ou que le paiement en ligne a été authentifié en 3-D Secure, la fraude est à la charge de l'émetteur. C'est le transfert de responsabilité (liability shift).</p>
+      <p>En magasin, la quasi-totalité des paiements passe par la puce, et le chargeback y est rare. En ligne, il reste ce que l'authentification ne couvre pas : le colis jamais arrivé, le produit non conforme, le marchand qui ferme. Sur ces motifs, avoir authentifié le client ne protège de rien.</p>
+      <div class="keyfact"><b>À retenir&nbsp;:</b> une exemption n'est pas gratuite pour qui la demande. Si c'est l'acquéreur qui a demandé à se passer de l'authentification forte, la loi lui fait rembourser le préjudice à la banque du client.</div>
+    </div>
+    <div class="cta-zone"><button class="cta" onclick="go(6)">Vérifier que c'est acquis</button></div>
+  </section>
+
+  <!-- ============ QUIZ 3 ============ -->
+  <section class="screen" data-step="6">
+    <div class="qnum">QUIZ 3 / 4</div>
+    <div class="question">En magasin, un client paie 300 € en insérant sa carte et en tapant son code. Six semaines plus tard, sa banque ouvre un chargeback pour fraude : « ce n'est pas moi ». Comment le dossier tourne-t-il ?</div>
+    <div class="options" data-quiz="2" data-answer="3" data-next="7">
+      <button class="opt">Le commerçant rembourse : la fraude est toujours le risque du vendeur</button>
+      <button class="opt">Le commerçant doit prouver que c'était bien le titulaire de la carte</button>
+      <button class="opt">La perte est partagée entre la banque du client et l'acquéreur</button>
+      <button class="opt">La banque du client garde la perte</button>
+    </div>
+  </section>
+
+  <!-- ============ CONCEPT 4 - L'ANGLE FRANCE/UE + MON AVIS ============ -->
+  <section class="screen" data-step="7">
+    <div class="concept-card">
+      <div class="kicker">Concept 4 / 4 · Fraude et litige commercial</div>
+      <h2>La loi d'un côté, le réseau de l'autre</h2>
+      <p>Pour un paiement que le porteur n'a pas autorisé, la DSP2 lui donne un droit qui ne dépend d'aucun réseau. Sa banque le rembourse immédiatement, au plus tard à la fin du premier jour ouvrable qui suit son signalement, sauf si elle soupçonne une fraude de sa part. Il a 13 mois pour signaler. Que la banque récupère ensuite l'argent ou non ne change rien à ce droit.</p>
+      <p>Le colis jamais livré n'entre pas dans ce texte. Le recours dépend alors des règles du réseau qui a porté le paiement. Visa et Mastercard prévoient la non-livraison et le produit non conforme. CB prévoit le chargeback pour fraude, mais pas pour un litige commercial. Sur une carte co-badgée, c'est donc le réseau choisi au paiement qui décide du recours.</p>
+      <div class="keyfact"><b>À retenir&nbsp;:</b> fraude : un droit prévu par la loi, 13 mois pour signaler, remboursement sous un jour ouvrable. Litige commercial : une règle de réseau, 120 jours en général, et seulement si le réseau la prévoit.</div>
+
+      <!-- BLOC VOIX validé par Charles le 28/11 (v0.5). Exception à la règle « aucun nom d'acteur dans le bloc voix » décidée par Charles pour E09 : PayPal est nommé. À écrire dans la charte. -->
+      <div class="voix">
+        <div class="voix-kicker">Ce qu'on entend</div>
+        En e-commerce, beaucoup de Français paient avec PayPal, en partie pour sa protection des achats pour les clients. Côté commerçant, c'est un second circuit de litiges, avec ses propres règles, à côté de celui des réseaux de cartes.
+      </div>
+    </div>
+    <div class="cta-zone"><button class="cta" onclick="go(8)">Dernière question</button></div>
+  </section>
+
+  <!-- ============ QUIZ 4 ============ -->
+  <section class="screen" data-step="8">
+    <div class="qnum">QUIZ 4 / 4</div>
+    <div class="question">Fin octobre, un porteur découvre sur son relevé un paiement en ligne, de mai, qu'il n'a jamais fait. Sa carte est co-badgée, et le paiement est passé en CB. Il le rapporte à sa banque, qu'obtient-il ?</div>
+    <div class="options" data-quiz="3" data-answer="0" data-next="9">
+      <button class="opt">Son argent, rendu par sa banque sans attendre l'issue du litige</button>
+      <button class="opt">Rien : plus de 120 jours se sont écoulés</button>
+      <button class="opt">Rien : CB ne prévoit pas de chargeback</button>
+      <button class="opt">Un remboursement, à condition de porter plainte d'abord</button>
+    </div>
+  </section>
+
+  <!-- ============ SCORE ============ -->
+  <section class="screen" data-step="9">
+    <div>
+      <div class="kicker">Épisode terminé</div>
+      <div class="score-big" id="scoreval">–</div>
+      <div class="score-label" id="scoremsg">SCORE</div>
+      <div class="stats">
+        <div class="stat"><b id="stat-score">–</b><span>SCORE</span></div>
+        <div class="stat"><b id="stat-time">–</b><span>TEMPS</span></div>
+        <div class="stat"><b id="stat-best">–</b><span>SÉRIE MAX</span></div>
+      </div>
+      <div class="recap-list" id="recaplist">
+        <div class="recap-item" data-q="0">Un chargeback n'est pas un geste de la banque : elle reprend l'argent au commerçant.</div>
+        <div class="recap-item" data-q="1">Le commerçant doit prouver, le réseau tranche, parfois un an plus tard.</div>
+        <div class="recap-item" data-q="2">Puce, code ou 3-D Secure renvoient la fraude à l'émetteur ; restent les litiges commerciaux, surtout en ligne.</div>
+        <div class="recap-item" data-q="3">Fraude : un droit légal de 13 mois. Litige commercial : une règle de réseau.</div>
+      </div>
+      <div class="teaser">
+        <div class="kicker">Prochain épisode</div>
+        <!-- [VOIX ?] teaser E10 PROVISOIRE (décision du 28/11) : à reprendre à l'ouverture d'E10 ; obligation de détail IFR (art. 9 et 12, règlement 2015/751) À VÉRIFIER. -->
+        <b>S1 · E10 · Le prix d'un paiement</b> – Interchange, frais de réseau, marge de l'acquéreur : tout ce qu'on a croisé cette saison finit sur le relevé du commerçant. Le détail est obligatoire. Pourquoi tant de relevés tiennent-ils pourtant en une ligne ?
+        <form id="ep-signup" novalidate>
+          <input type="email" name="email_address" placeholder="votre@email.fr" required autocomplete="email" inputmode="email">
+          <button type="submit">Recevoir les suivants</button>
+        </form>
+        <p class="sub-ok" id="ep-signup-ok" role="status"></p>
+        <p class="sub-note">Un email par épisode, rien d'autre. Double opt-in, désinscription en un clic.</p>
+      </div>
+      <p class="suggest"><a href="/episodes/s1e08.html">← Épisode précédent : Compensation et règlement</a></p>
+      <p class="suggest">Une notion du paiement qui vous &eacute;chappe encore&nbsp;?<br>
+        <a href="mailto:bonjour@paiement-decrypte.fr?subject=Proposition%20de%20sujet&amp;body=Le%20sujet%20ou%20l%27outil%20que%20j%27aimerais%20voir%20d%C3%A9crypt%C3%A9%20%3A%0A%0A">Proposez le prochain sujet</a>
+      </p>
+    </div>
+    <div class="cta-zone">
+      <button class="cta" id="sharebtn" onclick="shareScore()">Partager mon score</button>
+      <button class="cta ghost" onclick="location.reload()">Refaire l'épisode</button>
+    </div>
+  </section>
+
+</div>
+
+<!-- Feedback sheet -->
+<div class="sheet" id="sheet" aria-live="polite">
+  <div class="sheet-inner">
+    <div class="sheet-title" id="sheet-title"></div>
+    <div class="sheet-text" id="sheet-text"></div>
+    <button class="cta" id="sheet-cta"></button>
+  </div>
+</div>
+
+<script src="../assets/telemetry.js"></script>
+<script src="../assets/progress.js"></script>
+<script src="../assets/gamify.js?v=1"></script>
+<script src="../assets/subscribe.js"></script>
+<script>
+  // ===== MOTEUR D'EPISODE - NE PAS MODIFIER SANS RAISON =====
+  // Seuls EXPLAIN, le bloc « moment interactif » et SHARE_TITLE changent d'un episode a l'autre.
+  const EP = document.body.dataset.ep;                 // ex. "s1e03"
+  const SHARE_TITLE = "S1 · E09 · Le chargeback";
+
+  const PDT = window.PD || { track(){}, screen(){}, complete(){} };
+  const PDP = window.PDProgress || { save(){}, load(){return null}, clear(){} };
+  PDT.track('page_open');
+
+  let current = 0, score = 0, streakNow = 0, streakBest = 0, t0 = null;
+  const results = [null,null,null,null];
+  const order = ['cover','1','2','3','4','5','6','7','8','9'];
+
+  const segWrap = document.getElementById('segments');
+  for(let i=0;i<9;i++){const d=document.createElement('div');d.className='seg';segWrap.appendChild(d)}
+
+  function start(){ t0 = Date.now(); PDP.save(EP, {completed:false}); PDT.track('ep_start'); go(1); }
+
+  function go(n){
+    current = n;
+    PDT.screen(order[n]);
+    if(n > 0 && order[n] !== '9'){
+      PDP.save(EP, {screen:n, score, streakBest, results, elapsed: t0 ? Date.now()-t0 : 0});
+    }
+    document.getElementById('sheet').classList.remove('show','good','bad');
+    document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));
+    document.querySelector(`[data-step="${order[n]}"]`).classList.add('active');
+    document.getElementById('topbar').style.visibility = n===0 ? 'hidden' : 'visible';
+    document.querySelectorAll('.seg').forEach((s,i)=>{
+      s.classList.toggle('done', i < n-1);
+      s.classList.toggle('now', i === n-1);
+    });
+    if(order[n]==='9') showScore();
+    window.scrollTo(0,0);
+  }
+
+  // ---- Quiz : 1 entree par question, dans l'ordre. `bad` doit contenir la bonne reponse en <b>. ----
+  const EXPLAIN = [
+    {good:"Oui. L'émetteur avance la somme à son client, puis la reprend à l'acquéreur par le réseau. L'acquéreur la prélève à son commerçant.", bad:"<b>Du compte du site marchand.</b> La banque n'offre rien : elle reprend la somme par le réseau, et l'acquéreur la prélève chez le commerçant. Les banques font des gestes commerciaux, rarement de 180 €, et pas quand quelqu'un d'autre peut payer."},
+    {good:"Oui. Le porteur a 120 jours pour ouvrir le litige. Viennent ensuite la défense, le pré-arbitrage et la décision du réseau : plusieurs mois de plus.", bad:"<b>Oui : 120 jours pour contester, pas pour conclure.</b> Une fois le litige ouvert, chaque étape a son propre délai, et le réseau peut décider bien après."},
+    {good:"Oui. La carte a été lue et le code vérifié : sur un motif de fraude, la responsabilité est passée du côté de l'émetteur. L'acquéreur le montre avec les données de la transaction.", bad:"<b>La banque du client garde la perte.</b> Avec la puce et le code, le commerçant a fait ce qu'on attendait de lui. La preuve qu'il doit fournir est déjà dans la transaction."},
+    {good:"Oui. Pour un paiement non autorisé, le droit vient de la loi, pas du réseau : 13 mois pour signaler, et un remboursement immédiat, sauf soupçon de fraude du porteur.", bad:"<b>Son argent, rendu par sa banque.</b> Un paiement qu'il n'a pas fait relève de la DSP2 : 13 mois pour le signaler, quel que soit le réseau. Les 120 jours et les règles de réseau concernent les litiges commerciaux."}
+  ];
+  const GOOD_TITLES = ["Exact !","Bien vu !","Sans faute !","Précisément !"];
+  const BAD_TITLES = ["Pas un cadeau, une reprise","Le compteur ne s'arrête pas à 120","La puce a déjà témoigné","La loi passe avant le réseau"];
+
+  document.querySelectorAll('.options').forEach(block=>{
+    const qi = +block.dataset.quiz, ans = +block.dataset.answer, next = +block.dataset.next;
+    block.querySelectorAll('.opt').forEach((btn,i)=>{
+      btn.addEventListener('click',()=>{
+        block.querySelectorAll('.opt').forEach(b=>b.disabled=true);
+        const good = i===ans;
+        results[qi] = good;
+        PDT.track('quiz_answer', {quiz:qi, choice:i, correct:good});
+        if(good){ score++; streakNow++; streakBest = Math.max(streakBest,streakNow); } else { streakNow = 0; }
+        btn.classList.add(good?'correct':'wrong');
+        if(!good) block.querySelectorAll('.opt')[ans].classList.add('correct');
+        if(navigator.vibrate) navigator.vibrate(good ? 20 : [30,40,30]);
+        const st = document.getElementById('streak');
+        if(streakNow >= 2){ st.textContent = '\u2713 \u00d7' + streakNow; st.classList.add('on'); } else { st.classList.remove('on'); }
+        const sheet = document.getElementById('sheet');
+        document.getElementById('sheet-title').textContent =
+          good ? '\u2713 ' + GOOD_TITLES[Math.min(streakNow-1,3)] : '\u2717 ' + BAD_TITLES[qi];
+        document.getElementById('sheet-text').innerHTML = good ? EXPLAIN[qi].good : EXPLAIN[qi].bad;
+        const cta = document.getElementById('sheet-cta');
+        cta.textContent = next===9 ? 'Voir mon score' : 'Continuer';
+        cta.onclick = ()=>go(next);
+        sheet.classList.add('show', good?'good':'bad');
+        sheet.classList.remove(good?'bad':'good');
+      });
+    });
+  });
+
+  // ---- MOMENT INTERACTIF (pattern CHOIX / REVELATION, deux manches sur le meme dossier) ----
+  // Regles : (1) revelation au clic ; (2) PDT.track('interactive_used', {round, choice}) ;
+  // (3) la 2e manche ouvre apres la revelation de la 1re ; (4) #next-bet se debloque apres la 2e.
+  const ROUNDS = [{"kicker": "Manche 1 / 2", "decor": "Commande en ligne de 180 €. Motif du chargeback : « marchandise non reçue ». Le commerçant a quatre preuves sous la main. Son acquéreur lui demande la plus solide.", "q": "Laquelle fait tomber ce chargeback ?", "ans": 2, "rev": ["<b>La facture.</b> Elle prouve la vente. Le client ne conteste pas avoir acheté.", "<b>Les CGV.</b> Elles servent sur un litige de retour ou de non-conformité. Ici, la seule question est de savoir si le colis est arrivé.", "<b>Le suivi du colis.</b> C'est la seule preuve qui répond au motif. Encore faut-il que l'adresse de livraison soit celle donnée par le client.", "<b>La trace 3-D Secure.</b> Elle prouve que le titulaire a payé. Il ne le conteste pas : il dit qu'il n'a rien reçu."]}, {"kicker": "Manche 2 / 2", "decor": "Même commande, même client. Cette fois, sa banque ouvre le chargeback pour fraude : « ce n'est pas moi qui ai payé ».", "q": "Et maintenant, quelle preuve fait tomber le chargeback ?", "ans": 3, "rev": ["<b>La facture.</b> Elle prouve la vente, pas qui l'a payée.", "<b>Les CGV.</b> Elles disent ce que le client a accepté, pas que c'était lui.", "<b>Le suivi du colis.</b> Il prouve que le colis est arrivé, pas que c'est le titulaire qui a commandé.", "<b>La trace 3-D Secure.</b> Cette fois, c'est elle. Le titulaire s'est authentifié au paiement : la fraude ne revient pas au commerçant."]}];
+  let rnd = 0, picked = false;
+  const opts = document.querySelectorAll('.pick-opt');
+  function reveal(i){
+    if(picked) return; picked = true;
+    const R = ROUNDS[rnd];
+    opts.forEach((x,k)=>{
+      x.disabled = true;
+      if(k===R.ans) x.classList.add('right');
+      else if(k===i) x.classList.add('wrong'); else x.classList.add('dim');
+    });
+    PDT.track('interactive_used', {round: rnd+1, choice: i});
+    document.getElementById('betcap').innerHTML = R.rev.map((l,k)=>'<div class="rev'+(k===R.ans?' rev-ok':'')+'">'+(k===R.ans?'\u2713 ':'')+l+'</div>').join('');
+    if(rnd===0){ document.getElementById('round2btn').style.display = 'block'; }
+    else {
+      document.getElementById('betfact').style.display = 'block';
+      document.getElementById('next-bet').disabled = false;
+    }
+  }
+  opts.forEach((b,i)=>b.addEventListener('click', ()=>reveal(i)));
+  document.getElementById('round2btn').addEventListener('click', ()=>{
+    rnd = 1; picked = false;
+    const R = ROUNDS[1];
+    document.getElementById('round-kicker').textContent = R.kicker;
+    document.getElementById('round-decor').textContent = R.decor;
+    document.getElementById('round-q').textContent = R.q;
+    opts.forEach(x=>{ x.disabled = false; x.classList.remove('right','wrong','dim'); });
+    document.getElementById('betcap').textContent = "Choisissez une preuve, la réponse s'affiche au clic.";
+    document.getElementById('round2btn').style.display = 'none';
+    document.getElementById('round-kicker').scrollIntoView({block:'start'});
+  });
+
+  // ---- Score ----
+  function fmtTime(ms){ const s = Math.round(ms/1000); return Math.floor(s/60) + ':' + String(s%60).padStart(2,'0'); }
+  function showScore(){
+    PDT.complete({score, totalMs: t0 ? Date.now()-t0 : null, streakBest});
+    PDP.save(EP, {completed:true, screen:9, score, streakBest, results});
+    document.getElementById('scoreval').textContent = score + " / 4";
+    const missed = results.map((r,i)=>r===false?i+1:null).filter(Boolean);
+    const relire = missed.length===1 ? "RELISEZ LE CONCEPT "+missed[0]
+                 : "RELISEZ LES CONCEPTS "+missed.slice(0,-1).join(", ")+" ET "+missed[missed.length-1];
+    const msg = score===4 ? "SANS FAUTE \u2013 NIVEAU EXPERT" :
+                score>=3 ? "SOLIDE \u2013 "+relire+" ET C'EST PARFAIT" :
+                score>=2 ? "CORRECT \u2013 "+relire : "\u00c0 REVOIR \u2013 REFAITES L'\u00c9PISODE";
+    document.getElementById('scoremsg').textContent = msg;
+    document.getElementById('stat-score').textContent = score + '/4';
+    document.getElementById('stat-time').textContent = t0 ? fmtTime(Date.now()-t0) : '\u2013';
+    document.getElementById('stat-best').textContent = '\u00d7' + streakBest;
+    document.querySelectorAll('.recap-item').forEach(el=>{
+      const r = results[+el.dataset.q];
+      if(r===true) el.classList.add('ok');
+      if(r===false) el.classList.add('ko');
+    });
+    if(score===4) confetti();
+  }
+
+  function confetti(){
+    const c = document.createElement('div'); c.className = 'confetti';
+    const colors = ['#1F4FD8','#17B587','#E85C4A','#0E1B2C'];
+    for(let i=0;i<36;i++){
+      const p = document.createElement('i');
+      p.style.left = (Math.random()*100)+'%';
+      p.style.background = colors[i%4];
+      p.style.animationDelay = (Math.random()*0.9)+'s';
+      p.style.animationDuration = (2+Math.random()*1.4)+'s';
+      c.appendChild(p);
+    }
+    document.body.appendChild(c);
+    setTimeout(()=>c.remove(), 4500);
+  }
+
+  // ---- Partage facon Wordle ----
+  function shareScore(){
+    const grid = results.map(r=>r?'\u{1F7E9}':'\u{1F7E5}').join('');
+    const time = t0 ? fmtTime(Date.now()-t0) : '';
+    const txt = `${SHARE_TITLE} \u2013 ${score}/4 ${grid} en ${time}\nMicro-formation paiement, 5 min.\npaiement-decrypte.fr`;
+    const btn = document.getElementById('sharebtn');
+    const isMobile = (navigator.userAgentData && navigator.userAgentData.mobile) || /Android|iPhone|iPad|iPod/i.test(navigator.userAgent);
+    if(isMobile && navigator.share){
+      navigator.share({text:txt}).catch(()=>{});
+    } else {
+      if(navigator.clipboard && navigator.clipboard.writeText){ navigator.clipboard.writeText(txt).catch(()=>{}); }
+      btn.textContent = 'Copi\u00e9 \u2713 \u2013 votre post LinkedIn est pr\u00eat';
+      setTimeout(()=>btn.textContent='Partager mon score', 3000);
+      window.open('https://www.linkedin.com/feed/?shareActive=true&text='+encodeURIComponent(txt), '_blank', 'noopener');
+    }
+    PDT.track('share', {score});
+  }
+
+  // ---- Abonnement fin d'episode ----
+  if(window.PDSubscribe){
+    PDSubscribe.bind(document.getElementById('ep-signup'), function(ok, msg){
+      var el = document.getElementById('ep-signup-ok');
+      el.textContent = ok ? 'Presque fait ! Confirmez via l\'email qui vient de partir.' : (msg || 'Une erreur est survenue \u2013 r\u00e9essayez.');
+      el.style.color = ok ? '' : '#E85C4A';
+      el.classList.add('show');
+      if(ok) PDT.track('subscribe_ok');
+    });
+  }
+
+  // ---- Reprise ----
+  (function(){
+    const p = PDP.load(EP);
+    if(!p || p.completed || !(p.screen > 0)) return;
+    const QUIZ_NEXT = {2:3, 4:5, 6:7, 8:9};
+    const QUIZ_IDX  = {2:0, 4:1, 6:2, 8:3};
+    let target = p.screen;
+    if(QUIZ_IDX[target] !== undefined && p.results && p.results[QUIZ_IDX[target]] !== null){ target = QUIZ_NEXT[target]; }
+    const b = document.getElementById('resumebtn');
+    b.textContent = 'Reprendre o\u00f9 j\'en \u00e9tais';
+    b.style.display = 'block';
+    b.onclick = ()=>{
+      score = p.score || 0; streakBest = p.streakBest || 0;
+      (p.results || []).forEach((r,i)=>{ results[i] = r; });
+      t0 = Date.now() - (p.elapsed || 0);
+      PDT.track('resume', {screen: target});
+      go(target);
+    };
+  })();
+</script>
+</body>
+</html>
