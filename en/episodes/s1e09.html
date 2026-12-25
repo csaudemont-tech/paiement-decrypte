@@ -95,6 +95,12 @@
     color:var(--ink-soft);text-decoration:none;
   }
   .home-link:hover,.home-link:focus{color:var(--cobalt)}
+  .teaser .next-ep{
+    display:block;box-sizing:border-box;margin-top:14px;padding:13px 16px;
+    border-radius:10px;background:var(--cobalt);color:#fff;font-weight:600;
+    font-size:14px;text-align:center;text-decoration:none;
+  }
+  .teaser .next-ep:hover,.teaser .next-ep:focus{background:#153A9E}
   .kicker{
     font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:.12em;
     text-transform:uppercase;color:var(--cobalt);margin-bottom:10px;
@@ -455,8 +461,8 @@
       </div>
       <div class="teaser">
         <div class="kicker">Next episode</div>
-        <!-- [VOIX ?] E10 teaser PROVISIONAL (decision of 28/11): to be revisited when E10 opens; IFR itemisation obligation (arts. 9 and 12, Regulation 2015/751) TO BE VERIFIED. -->
         <b>S1 · E10 · The price of a payment</b> – Interchange, network fees, the acquirer's margin: everything we have come across this season ends up on the merchant's statement. The breakdown is mandatory. Why do so many statements still fit on a single line?
+        <a class="cta next-ep" href="/en/episodes/s1e10.html">Start E10 · The price of a payment</a>
         <form id="ep-signup" data-kit-form="9773354" novalidate>
           <input type="email" name="email_address" placeholder="you@email.com" required autocomplete="email" inputmode="email">
           <button type="submit">Get the next ones</button>
