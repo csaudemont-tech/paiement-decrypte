@@ -1,0 +1,763 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>S1 · E10 · Le prix d'un paiement</title>
+<meta name="description" content="IC++, IC+ ou taux unique : ce que le commerçant paie vraiment pour encaisser par carte, pourquoi le taux du contrat ne le dit pas, et le détail auquel il a droit. Micro-formation paiement, 5 minutes, avec quiz.">
+<link rel="canonical" href="https://paiement-decrypte.fr/episodes/s1e10.html">
+<link rel="alternate" hreflang="fr" href="https://paiement-decrypte.fr/episodes/s1e10.html">
+<link rel="alternate" hreflang="en" href="https://paiement-decrypte.fr/en/episodes/s1e10.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Paiement Décrypté">
+<meta property="og:locale" content="fr_FR">
+<meta property="og:url" content="https://paiement-decrypte.fr/episodes/s1e10.html">
+<meta property="og:title" content="S1 · E10 · Le prix d'un paiement – Paiement Décrypté">
+<meta property="og:description" content="Le taux du contrat n'est pas ce que le commerçant paie. Le prix d'un paiement en 5 minutes, avec quiz.">
+<meta property="og:image" content="https://paiement-decrypte.fr/assets/og-fr.png?v=966a73d8">
+<meta property="og:image:width" content="2400">
+<meta property="og:image:height" content="1254">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://paiement-decrypte.fr/assets/og-fr.png?v=966a73d8">
+<link rel="icon" type="image/svg+xml" href="../assets/favicon.svg">
+
+<style>
+  @font-face{font-family:'Bricolage Grotesque';src:url('../assets/fonts/bricolage-grotesque-var.woff2') format('woff2');font-weight:200 800;font-display:swap}
+  @font-face{font-family:'Instrument Sans';src:url('../assets/fonts/instrument-sans-var.woff2') format('woff2');font-weight:400 700;font-display:swap}
+  @font-face{font-family:'JetBrains Mono';src:url('../assets/fonts/jetbrains-mono-var.woff2') format('woff2');font-weight:100 800;font-display:swap}
+  :root{
+    --bg:#F2F4F8;
+    --ink:#0E1B2C;
+    --ink-soft:#4A5A70;
+    --cobalt:#1F4FD8;
+    --cobalt-deep:#153A9E;
+    --mint:#17B587;
+    --coral:#E85C4A;
+    --line:#D8DEE9;
+    --card:#FFFFFF;
+    --radius:18px;
+  }
+  *{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  html{height:100%}
+  body{min-height:100%}
+  body{
+    font-family:'Instrument Sans',system-ui,sans-serif;
+    background:var(--bg);
+    color:var(--ink);
+    display:flex;justify-content:center;
+    line-height:1.5;
+  }
+  .app{
+    width:100%;max-width:480px;min-height:100dvh;
+    display:flex;flex-direction:column;
+    padding:16px 20px calc(20px + env(safe-area-inset-bottom));
+  }
+
+  /* ---------- Progress ---------- */
+  .topbar{display:flex;align-items:center;gap:14px;margin-bottom:18px;min-height:28px}
+  .eyebrow{
+    font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:.08em;
+    color:var(--ink-soft);white-space:nowrap;
+  }
+  .segments{display:flex;gap:6px;flex:1}
+  .seg{
+    height:6px;flex:1;border-radius:3px;background:var(--line);
+    transition:background .35s ease;
+  }
+  .seg.done{background:var(--cobalt)}
+  .seg.now{background:linear-gradient(90deg,var(--cobalt),var(--mint));animation:segpulse 1.6s ease infinite}
+  @keyframes segpulse{0%,100%{opacity:1}50%{opacity:.55}}
+  .streak{
+    font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:.05em;
+    color:var(--mint);white-space:nowrap;display:none;
+  }
+  .streak.on{display:block;animation:pop .3s ease}
+  @keyframes pop{from{transform:scale(.6)}to{transform:none}}
+
+  /* ---------- Écrans ---------- */
+  .screen{flex:1;display:none;flex-direction:column;animation:slideIn .32s ease}
+  .screen.active{display:flex}
+  @keyframes slideIn{from{opacity:0;transform:translateX(24px)}to{opacity:1;transform:none}}
+  @media (prefers-reduced-motion:reduce){
+    .screen,.streak.on,.seg.now,.sheet,.opt.correct,.opt.wrong,.fig *{animation:none !important;transition:none !important}
+  }
+
+  h1{
+    font-family:'Bricolage Grotesque',sans-serif;font-weight:800;
+    font-size:clamp(30px,8vw,38px);line-height:1.08;letter-spacing:-.01em;
+  }
+  h2{
+    font-family:'Bricolage Grotesque',sans-serif;font-weight:700;
+    font-size:22px;line-height:1.15;margin-bottom:12px;
+  }
+  .home-link{
+    display:inline-block;margin-bottom:14px;font-size:13px;
+    color:var(--ink-soft);text-decoration:none;
+  }
+  .home-link:hover,.home-link:focus{color:var(--cobalt)}
+  .teaser .next-ep{
+    display:block;box-sizing:border-box;margin-top:14px;padding:13px 16px;
+    border-radius:10px;background:var(--cobalt);color:#fff;font-weight:600;
+    font-size:14px;text-align:center;text-decoration:none;
+  }
+  .teaser .next-ep:hover,.teaser .next-ep:focus{background:#153A9E}
+  .kicker{
+    font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:.12em;
+    text-transform:uppercase;color:var(--cobalt);margin-bottom:10px;
+  }
+  p{color:var(--ink-soft);font-size:15.5px}
+  p + p{margin-top:10px}
+  p strong{color:var(--ink);font-weight:600}
+
+  /* ---------- Cover ---------- */
+  .cover{justify-content:space-between}
+  .cover-meta{
+    display:flex;gap:18px;margin-top:18px;
+    font-family:'JetBrains Mono',monospace;font-size:12px;color:var(--ink-soft);
+  }
+  .cover-meta span b{color:var(--ink);font-weight:600}
+
+  /* ---------- Cartes concept ---------- */
+  .concept-card{
+    background:var(--card);border-radius:var(--radius);
+    padding:22px;border:1px solid var(--line);
+    box-shadow:0 2px 10px rgba(14,27,44,.05);
+  }
+  .keyfact{
+    margin-top:16px;padding:14px 16px;border-radius:12px;
+    background:#EDF1FB;border-left:3px solid var(--cobalt);
+    font-size:14.5px;color:var(--ink);
+  }
+  .keyfact b{font-weight:600}
+  /* ---------- Moment interactif : choix / révélation ---------- */
+  .bet{
+    background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+    padding:18px 16px 14px;margin-top:14px;
+  }
+  .bet-q{
+    font-family:'Bricolage Grotesque',sans-serif;font-weight:700;font-size:17px;
+    line-height:1.25;margin-bottom:14px;color:var(--ink);
+  }
+  .bet-val{
+    font-family:'JetBrains Mono',monospace;font-weight:700;font-size:40px;
+    text-align:center;color:var(--cobalt);line-height:1;margin:6px 0 2px;
+    font-variant-numeric:tabular-nums;
+  }
+  .bet-val small{
+    display:block;font-size:11px;font-weight:400;letter-spacing:.08em;
+    color:var(--ink-soft);margin-top:6px;
+  }
+  input[type=range].bet-range{
+    -webkit-appearance:none;appearance:none;width:100%;height:34px;
+    background:transparent;margin-top:10px;cursor:pointer;
+  }
+  input[type=range].bet-range::-webkit-slider-runnable-track{
+    height:6px;border-radius:3px;background:linear-gradient(90deg,var(--cobalt),var(--mint));
+  }
+  input[type=range].bet-range::-moz-range-track{
+    height:6px;border-radius:3px;background:linear-gradient(90deg,var(--cobalt),var(--mint));
+  }
+  input[type=range].bet-range::-webkit-slider-thumb{
+    -webkit-appearance:none;width:26px;height:26px;border-radius:50%;
+    background:#fff;border:3px solid var(--cobalt);margin-top:-10px;
+    box-shadow:0 2px 8px rgba(14,27,44,.25);
+  }
+  input[type=range].bet-range::-moz-range-thumb{
+    width:20px;height:20px;border-radius:50%;
+    background:#fff;border:3px solid var(--cobalt);
+    box-shadow:0 2px 8px rgba(14,27,44,.25);
+  }
+  input[type=range].bet-range:disabled{opacity:.45;cursor:default}
+  .bet-scale{
+    display:flex;justify-content:space-between;
+    font-family:'JetBrains Mono',monospace;font-size:10px;color:var(--ink-soft);
+    margin-top:-4px;
+  }
+  .flow-caption{
+    margin-top:12px;min-height:66px;padding:12px 14px;border-radius:12px;
+    background:#EDF1FB;border-left:3px solid var(--cobalt);
+    font-size:14.5px;line-height:1.5;color:var(--ink);text-align:left;
+  }
+  .flow-caption b{color:var(--cobalt-deep)}
+  .flow-btn{
+    margin-top:10px;width:100%;padding:12px;border-radius:12px;border:1.5px solid var(--cobalt);
+    background:transparent;color:var(--cobalt);font-family:inherit;font-weight:600;font-size:14.5px;
+    cursor:pointer;
+  }
+  .flow-btn:active{background:#EDF1FB;transform:scale(.98)}
+  .flow-btn:disabled{opacity:.4;cursor:default}
+
+  .bet-decor{font-size:14.5px;color:var(--ink);margin-bottom:14px}
+  /* ---------- Figure animée : trois factures (concept 1) ---------- */
+  .fig{margin-top:16px;padding:14px 12px 12px;border:1px solid var(--line);border-radius:12px;background:var(--bg)}
+  .fig-step{font-family:'JetBrains Mono',monospace;font-size:12px;color:var(--ink);min-height:36px;display:grid}
+  .fig-step span{grid-area:1/1;transition:opacity .3s ease}
+  .fig-step .s2{opacity:0}
+  .fig.b .fig-step .s1{opacity:0}
+  .fig.b .fig-step .s2{opacity:1}
+  .fig svg{display:block;width:100%;height:auto;margin-top:4px}
+  .fig text{font-family:'Instrument Sans',system-ui,sans-serif;fill:var(--ink)}
+  .fig .ic{transform-box:fill-box;transform-origin:50% 100%;transform:scaleY(.2222);transition:transform .7s ease-in-out}
+  .fig .up{transition:transform .7s ease-in-out}
+  .fig.b .ic{transform:none}
+  .fig.b .up{transform:translateY(-63px)}
+  .fig .late{opacity:0;transition:opacity .3s ease .5s}
+  .fig.b .late{opacity:1}
+  .fig-leg{display:flex;flex-wrap:wrap;gap:4px 14px;margin-top:8px;font-size:12px;color:var(--ink-soft)}
+  .fig-leg i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:6px}
+  .fig-cap{margin-top:8px;font-size:13px;line-height:1.45}
+  .fig .flow-btn{min-height:44px}
+
+  /* ---------- Relevé fictif (concept 4) ---------- */
+  .stmt{margin:16px -10px 0;border:1px solid var(--line);border-radius:12px;background:#fff;overflow:hidden}
+  .stmt-head{padding:12px;background:var(--bg);border-bottom:1px solid var(--line);font-size:12px;line-height:1.45;color:var(--ink-soft)}
+  .stmt-head b{display:block;font-size:13.5px;color:var(--ink)}
+  .stmt-tag{display:inline-block;margin-bottom:6px;padding:2px 8px;border-radius:6px;background:var(--ink);color:#fff;font-family:'JetBrains Mono',monospace;font-size:12px}
+  .stmt table{width:100%;border-collapse:collapse;font-size:12px;color:var(--ink);font-variant-numeric:tabular-nums}
+  .stmt th,.stmt td{padding:7px 3px;text-align:right;border-bottom:1px solid var(--line);vertical-align:top;font-weight:400;white-space:nowrap}
+  .stmt th:first-child,.stmt td:first-child{text-align:left;padding-left:12px;white-space:normal}
+  .stmt th:last-child,.stmt td:last-child{padding-right:12px}
+  .stmt thead th{color:var(--ink-soft)}
+  .stmt small{display:block;font-size:12px;color:var(--ink-soft)}
+  .stmt .tot th,.stmt .tot td{font-weight:700;background:var(--bg)}
+  .stmt .hl{color:var(--cobalt);font-weight:600}
+  .stmt-cap{padding:10px 12px;font-size:13px;line-height:1.45}
+  @media (max-width:380px){
+    .stmt{margin-left:-18px;margin-right:-18px}
+    .stmt th:first-child,.stmt td:first-child{padding-left:9px}
+    .stmt th:last-child,.stmt td:last-child{padding-right:9px}
+  }
+  .src{margin-top:12px;font-size:12px;line-height:1.45}
+
+  /* ---------- Quiz ---------- */
+  .qnum{
+    font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:.12em;
+    color:var(--ink-soft);margin-bottom:8px;
+  }
+  .question{font-family:'Bricolage Grotesque',sans-serif;font-weight:700;font-size:19px;line-height:1.25;margin-bottom:16px}
+  .options{display:flex;flex-direction:column;gap:10px}
+  .opt{
+    text-align:left;padding:14px 16px;border-radius:12px;border:1.5px solid var(--line);
+    background:var(--card);font-family:inherit;font-size:14.5px;color:var(--ink);
+    cursor:pointer;transition:border-color .2s, background .2s, transform .1s;
+  }
+  .opt:not(:disabled):active{border-color:var(--cobalt);transform:scale(.98)}
+  .opt.correct{border-color:var(--mint);background:#E9F8F2;animation:popIn .35s ease}
+  .opt.wrong{border-color:var(--coral);background:#FCEEEB;animation:shake .3s ease}
+  @keyframes popIn{0%{transform:scale(1)}45%{transform:scale(1.04)}100%{transform:scale(1)}}
+  @keyframes shake{0%,100%{transform:none}30%{transform:translateX(-4px)}60%{transform:translateX(4px)}}
+  .opt:disabled{cursor:default}
+
+  /* ---------- Feedback sheet (façon Duolingo) ---------- */
+  .sheet{
+    position:fixed;left:0;right:0;bottom:0;z-index:50;
+    display:flex;justify-content:center;pointer-events:none;
+    transform:translateY(110%);transition:transform .32s cubic-bezier(.2,.9,.3,1);
+  }
+  .sheet.show{transform:none;pointer-events:auto}
+  .sheet-inner{
+    width:100%;max-width:480px;border-radius:20px 20px 0 0;
+    padding:20px 20px calc(20px + env(safe-area-inset-bottom));
+    box-shadow:0 -8px 30px rgba(14,27,44,.18);
+  }
+  .sheet.good .sheet-inner{background:#E9F8F2}
+  .sheet.bad .sheet-inner{background:#FCEEEB}
+  .sheet-title{
+    font-family:'Bricolage Grotesque',sans-serif;font-weight:800;font-size:20px;
+    display:flex;align-items:center;gap:8px;margin-bottom:6px;
+  }
+  .sheet.good .sheet-title{color:#0C6B4E}
+  .sheet.bad .sheet-title{color:#9C3527}
+  .sheet-text{font-size:14px;line-height:1.5}
+  .sheet.good .sheet-text{color:#0C6B4E}
+  .sheet.bad .sheet-text{color:#9C3527}
+  .sheet-text b{font-weight:600}
+  .sheet .cta{margin-top:16px}
+  .sheet.good .cta{background:var(--mint)}
+  .sheet.bad .cta{background:var(--coral)}
+
+  /* ---------- Recap / score ---------- */
+  .score-big{
+    font-family:'Bricolage Grotesque',sans-serif;font-weight:800;font-size:56px;
+    line-height:1;margin:10px 0 4px;
+  }
+  .score-label{font-family:'JetBrains Mono',monospace;font-size:12px;color:var(--ink-soft);letter-spacing:.08em}
+  .stats{
+    display:flex;gap:10px;margin-top:18px;
+  }
+  .stat{
+    flex:1;background:var(--card);border:1px solid var(--line);border-radius:12px;
+    padding:12px 8px;text-align:center;
+  }
+  .stat b{font-family:'Bricolage Grotesque',sans-serif;font-size:20px;font-weight:800;display:block}
+  .stat span{font-family:'JetBrains Mono',monospace;font-size:10px;letter-spacing:.08em;color:var(--ink-soft)}
+  .recap-list{margin-top:16px;display:flex;flex-direction:column;gap:10px}
+  .recap-item{
+    background:var(--card);border:1px solid var(--line);border-radius:12px;
+    padding:13px 15px;font-size:14px;color:var(--ink);display:flex;gap:10px;
+  }
+  .recap-item::before{content:"→";color:var(--cobalt);font-weight:700;flex-shrink:0}
+  .recap-item.ok::before{content:"✓";color:var(--mint)}
+  .recap-item.ko::before{content:"✗";color:var(--coral)}
+  .teaser{
+    margin-top:20px;padding:15px 16px;border-radius:12px;background:#0E1B2C;color:#C9D4E4;
+    font-size:13.5px;
+  }
+  .teaser b{color:#fff}
+  .teaser .kicker{color:#7FA0F0;margin-bottom:6px}
+  .teaser form{display:flex;gap:8px;margin-top:14px}
+  .teaser input{
+    flex:1;min-width:0;font:inherit;font-size:14px;padding:11px 14px;border-radius:10px;
+    border:1px solid #33445C;background:#16283F;color:#fff;outline:none;
+  }
+  .teaser input::placeholder{color:#7286A0}
+  .teaser input:focus{border-color:var(--mint)}
+  .teaser form button{
+    font:inherit;font-weight:600;font-size:14px;color:var(--ink);
+    background:var(--mint);border:0;border-radius:10px;padding:11px 14px;cursor:pointer;white-space:nowrap;
+  }
+  .teaser form button:disabled{opacity:.6}
+  .teaser .sub-note{font-size:11.5px;color:#7286A0;margin-top:8px}
+  .suggest{margin-top:18px;text-align:center;font-size:13px;line-height:1.5;color:var(--ink-soft)}
+  .suggest a{color:var(--cobalt);font-weight:600;text-decoration:none;border-bottom:1px solid rgba(31,79,216,.35)}
+  .teaser .sub-ok{display:none;margin-top:10px;font-weight:600;color:var(--mint);font-size:13.5px}
+  .teaser .sub-ok.show{display:block}
+
+  /* ---------- Bloc voix : « Ce qu'on entend » / « Ce qui compte vraiment » / « Mon avis »
+       OBLIGATOIRE, exactement 1 par épisode. Voir references/quiz-et-terrain.md ---------- */
+  .voix{
+    margin-top:16px;padding:14px 16px;border-radius:12px;
+    background:#FDF3F1;border-left:3px solid var(--coral);
+    font-size:14.5px;color:var(--ink);
+  }
+  .voix .voix-kicker{
+    font-family:'JetBrains Mono',monospace;font-size:10px;letter-spacing:.12em;
+    text-transform:uppercase;color:var(--coral);margin-bottom:6px;
+  }
+
+  /* ---------- Confetti (sans faute) ---------- */
+  .confetti{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:60}
+  .confetti i{
+    position:absolute;top:-12px;width:8px;height:12px;opacity:.95;border-radius:2px;
+    animation:fall 2.6s ease-in forwards;
+  }
+  @keyframes fall{
+    to{transform:translateY(105vh) rotate(540deg);opacity:.7}
+  }
+
+  /* ---------- CTA bas ---------- */
+  .cta-zone{margin-top:auto;padding-top:22px}
+  .cta{
+    width:100%;padding:16px;border:none;border-radius:14px;
+    background:var(--cobalt);color:#fff;font-family:'Instrument Sans',sans-serif;
+    font-weight:600;font-size:16px;cursor:pointer;
+    transition:opacity .2s, background .2s, transform .1s;
+  }
+  .cta:disabled{opacity:.35;cursor:default}
+  .cta:not(:disabled):active{background:var(--cobalt-deep);transform:scale(.98)}
+  .cta.ghost{background:transparent;color:var(--cobalt);border:1.5px solid var(--cobalt);margin-top:10px}
+  .cta.ghost:not(:disabled):active{background:#EDF1FB}
+</style>
+</head>
+<body data-ep="s1e10">
+<div class="app">
+
+  <div class="topbar" id="topbar" style="visibility:hidden">
+    <span class="eyebrow">S1 · E10</span>
+    <div class="segments" id="segments"></div>
+    <span class="streak" id="streak"></span>
+  </div>
+
+  <!-- ============ COVER ============ -->
+  <section class="screen cover active" data-step="cover">
+    <div>
+      <a class="home-link" href="/#formation">← Tous les épisodes</a>
+      <div class="kicker">Micro-formation · Saison 1 · Épisode 10</div>
+      <h1 style="margin-top:18px">Le prix d'un paiement</h1>
+      <p style="margin-top:14px;font-size:16.5px">Interchange, frais de réseau, marge de l'acquéreur : on a croisé chaque ligne cette saison. Reste à savoir ce que le commerçant paie vraiment, et pourquoi le taux de son contrat ne le dit pas.</p>
+      <div class="cover-meta">
+        <span><b>5 min</b> · lecture</span>
+        <span><b>4</b> concepts</span>
+        <span><b>4</b> quiz</span>
+      </div>
+    </div>
+    <div class="cta-zone">
+      <button class="cta" onclick="start()">Commencer</button>
+      <button class="cta ghost" id="resumebtn" style="display:none"></button>
+    </div>
+  </section>
+
+  <!-- ============ CONCEPT 1 ============ -->
+  <section class="screen" data-step="1">
+    <div class="concept-card">
+      <div class="kicker">Concept 1 / 4</div>
+      <h2>Trois façons d'écrire la facture</h2>
+      <p>L'acquéreur prélève au commerçant une commission, le MSC (Merchant Service Charge). On a vu à l'épisode 2 ce qu'elle contient : l'interchange, les frais de réseau, la marge de l'acquéreur. En <strong>IC++</strong>, les trois sont facturés séparément. En <strong>IC+</strong>, l'interchange est à part et le reste est regroupé. En <strong>taux unique</strong> (blended), un seul taux couvre tout.</p>
+      <div class="fig" id="fig">
+        <div class="fig-step" aria-hidden="true"><span class="s1">Carte 1 : l'interchange coûte 0,20 €</span><span class="s2">Carte 2 : l'interchange coûte 0,90 €</span></div>
+        <svg viewBox="0 0 340 200" role="img" aria-label="Coût pour le commerçant d'un paiement de 100 euros. Avec une carte à 0,20 euro d'interchange : 0,60 euro en IC++ et en IC+, 0,80 euro en taux unique. Avec une carte à 0,90 euro d'interchange : 1,30 euro en IC++ et en IC+, toujours 0,80 euro en taux unique, et l'acquéreur perd 0,20 euro."><text x="50" y="14" text-anchor="middle" font-size="13" font-weight="700">IC++</text><text x="170" y="14" text-anchor="middle" font-size="13" font-weight="700">IC+</text><text x="290" y="14" text-anchor="middle" font-size="13" font-weight="700">Taux unique</text><rect class="ic" x="18" y="77" width="64" height="81" fill="#1F4FD8"/><g class="up"><rect x="18" y="128" width="64" height="9" fill="#8FA9EE"/><rect x="18" y="98" width="64" height="27" fill="#17B587"/></g><rect class="ic" x="138" y="77" width="64" height="81" fill="#1F4FD8"/><g class="up"><rect x="138" y="101" width="64" height="36" fill="#0E1B2C"/></g><rect x="258" y="86" width="64" height="72" fill="#0E1B2C"/><g class="late"><rect x="259" y="67" width="62" height="17" fill="#FCEEEB" stroke="#E85C4A" stroke-dasharray="3 2"/><text x="290" y="46" text-anchor="middle" font-size="12" style="fill:#9C3527">L'acquéreur</text><text x="290" y="60" text-anchor="middle" font-size="12" style="fill:#9C3527">perd 0,20 €</text></g><line x1="4" y1="159" x2="336" y2="159" stroke="#0E1B2C"/><text x="50" y="177" text-anchor="middle" font-size="13" font-weight="600">0,60 €</text><text class="late" x="50" y="194" text-anchor="middle" font-size="13" font-weight="700">→ 1,30 €</text><text x="170" y="177" text-anchor="middle" font-size="13" font-weight="600">0,60 €</text><text class="late" x="170" y="194" text-anchor="middle" font-size="13" font-weight="700">→ 1,30 €</text><text x="290" y="177" text-anchor="middle" font-size="13" font-weight="600">0,80 €</text><text class="late" x="290" y="194" text-anchor="middle" font-size="13" font-weight="700">→ 0,80 €</text></svg>
+        <div class="fig-leg"><span><i style="background:#1F4FD8"></i>Interchange</span><span><i style="background:#8FA9EE"></i>Frais de réseau</span><span><i style="background:#17B587"></i>Marge</span><span><i style="background:#0E1B2C"></i>Regroupé</span></div>
+        <p class="fig-cap">Exemple construit, pour un paiement de 100 €. En taux unique, le prix ne suit pas la carte : c'est l'acquéreur qui couvre l'écart.</p>
+        <button class="flow-btn" id="figbtn" type="button">Revoir l'animation</button>
+      </div>
+      <p style="margin-top:14px">L'interchange et les frais de réseau varient d'une carte à l'autre : débit ou crédit, particulier ou entreprise, émise dans l'EEE ou ailleurs. Un taux unique est donc une moyenne, calculée sur un mix de cartes supposé. Si les clients se mettent à payer avec des cartes plus chères, la facture du commerçant en IC++ ou en IC+ augmente. En taux unique, elle ne bouge pas : l'acquéreur gagne moins, jusqu'à ce qu'il revoie le taux.</p>
+      <div class="keyfact"><b>À retenir&nbsp;:</b> un taux unique ne supprime pas l'écart de prix entre les cartes. Il le transfère à l'acquéreur, qui le facture dans sa moyenne.</div>
+    </div>
+    <div class="cta-zone"><button class="cta" onclick="go(2)">Vérifier que c'est acquis</button></div>
+  </section>
+
+  <!-- ============ QUIZ 1 ============ -->
+  <section class="screen" data-step="2">
+    <div class="qnum">QUIZ 1 / 4</div>
+    <div class="question">Deux restaurants voisins, même chiffre d'affaires carte. L'un est en taux unique, l'autre en IC++. En septembre, la part de cartes d'entreprise double. Qui voit le coût de ses encaissements bouger ?</div>
+    <div class="options" data-quiz="0" data-answer="0" data-next="3">
+      <button class="opt">Celui en IC++</button>
+      <button class="opt">Les deux</button>
+      <button class="opt">Celui en taux unique</button>
+      <button class="opt">Aucun : l'interchange est plafonné</button>
+    </div>
+  </section>
+
+  <!-- ============ CONCEPT 2 + MOMENT INTERACTIF ============ -->
+  <section class="screen" data-step="3">
+    <div class="concept-card">
+      <div class="kicker">Concept 2 / 4 · Le taux effectif</div>
+      <h2>Le taux du contrat n'est pas le taux payé</h2>
+      <p>Le pourcentage n'est qu'une partie de la facture. Selon les contrats, s'y ajoutent un montant fixe par transaction et des frais qui ne dépendent pas des ventes : location du terminal, abonnement, minimum de perception mensuel.</p>
+      <p>Ce que le commerçant paie vraiment, c'est son taux effectif : tous les frais du mois divisés par ce qu'il a encaissé par carte. Plus le ticket moyen est petit, plus le fixe pèse, et plus ce taux s'éloigne de celui du contrat.</p>
+    </div>
+    <div class="bet">
+      <p class="bet-decor">Une boulangerie (exemple construit). Contrat : 0,5 % + 0,02 € par transaction. Terminal loué 20 € par mois. Ce mois-ci : 1 200 paiements carte, ticket moyen 12 €.</p>
+      <div class="bet-q">Quel est son taux effectif ce mois-ci ?</div>
+      <div class="bet-val"><span id="betval">0,50 %</span><small>VOTRE PARI</small></div>
+      <input type="range" class="bet-range" id="betrange" min="0" max="300" step="5" value="50" aria-label="Quel est son taux effectif ce mois-ci ?">
+      <div class="bet-scale"><span>0 %</span><span>1,5 %</span><span>3 %</span></div>
+      <div class="flow-caption" id="betcap" aria-live="polite">Déplacez le curseur, la réponse s'affiche quand vous relâchez.</div>
+      <div class="keyfact" id="betfact" style="display:none"><b>À retenir&nbsp;:</b> sur un café à 3 €, 0,02 € pèse 0,7 %, plus que le pourcentage du contrat.</div>
+    </div>
+    <div class="cta-zone"><button class="cta" id="next-bet" disabled onclick="go(4)">Continuer</button></div>
+  </section>
+
+  <!-- ============ QUIZ 2 ============ -->
+  <section class="screen" data-step="4">
+    <div class="qnum">QUIZ 2 / 4</div>
+    <div class="question">Une boulangerie, ticket moyen 4 €, compare deux offres. A : 0,5 % + 0,02 € par transaction. B : 0,8 %, sans fixe. Laquelle lui coûte le moins ?</div>
+    <div class="options" data-quiz="1" data-answer="2" data-next="5">
+      <button class="opt">A : son pourcentage est plus bas</button>
+      <button class="opt">Les deux se valent : le fixe compense l'écart</button>
+      <button class="opt">B : ici le fixe coûte plus que l'écart de taux</button>
+      <button class="opt">Impossible à dire sans son mix de cartes</button>
+    </div>
+  </section>
+
+  <!-- ============ CONCEPT 3 ============ -->
+  <section class="screen" data-step="5">
+    <div class="concept-card">
+      <div class="kicker">Concept 3 / 4</div>
+      <h2>La part que personne ne plafonne</h2>
+      <p>Depuis 2015, l'IFR (le règlement européen sur l'interchange) plafonne l'interchange des cartes de particuliers dans l'EEE. Les frais de réseau (les scheme fees), eux, ne sont plafonnés par aucun texte. Chaque réseau de cartes fixe les siens et les modifie quand il le décide.</p>
+      <p>Au Royaume-Uni, le régulateur a mesuré l'effet : entre 2017 et 2023, Visa et Mastercard ont augmenté leurs principaux frais de plus de 25 %, hors inflation. Surcoût pour les entreprises : au moins 170 millions de livres par an. En IC++, une hausse arrive directement sur la facture. En taux unique, elle arrive quand l'acquéreur revoit le contrat.</p>
+      <p>Les réseaux de cartes nationaux, dont CB fait partie, ont gardé des frais plutôt bas et stables, notait la Commission européenne en 2020. D'autres circuits arrivent, de compte à compte : Bizum en Espagne, Wero dans plusieurs pays. Cette concurrence peut peser sur les frais, mais le recul manque : en France, Wero en magasin est annoncé à partir de 2027. Et à service équivalent, le prix ne sera pas nul : il faut payer la protection contre la fraude, la maintenance, la communication.</p>
+      <div class="keyfact"><b>À retenir&nbsp;:</b> dans un MSC, l'interchange des cartes de particuliers est la seule part dont la loi encadre le montant. Frais de réseau et marge de l'acquéreur sont libres.</div>
+      <p class="src">Sources : PSR (Royaume-Uni), rapport final sur les frais de réseau et de traitement, mars 2025. Commission européenne, rapport sur l'application de l'IFR, SWD(2020) 118.</p>
+    </div>
+    <div class="cta-zone"><button class="cta" onclick="go(6)">Vérifier que c'est acquis</button></div>
+  </section>
+
+  <!-- ============ QUIZ 3 ============ -->
+  <section class="screen" data-step="6">
+    <div class="qnum">QUIZ 3 / 4</div>
+    <div class="question">Un commerçant en IC++ compare ses relevés de 2019 et de 2026. Même volume, même mix de cartes, même marge d'acquéreur. Le total a pourtant augmenté. Comment est-ce possible ?</div>
+    <div class="options" data-quiz="2" data-answer="1" data-next="7">
+      <button class="opt">Ce n'est pas possible : l'IFR plafonne l'interchange et les frais de réseau</button>
+      <button class="opt">Les réseaux de cartes ont revu leurs tarifs</button>
+      <button class="opt">Les plafonds IFR ont été relevés entre-temps</button>
+      <button class="opt">L'interchange se recalcule chaque année sur l'inflation</button>
+    </div>
+  </section>
+
+  <!-- ============ CONCEPT 4 - L'ANGLE FRANCE/UE + MON AVIS ============ -->
+  <section class="screen" data-step="7">
+    <div class="concept-card">
+      <div class="kicker">Concept 4 / 4 · Le relevé</div>
+      <h2>La transparence des frais est un droit</h2>
+      <p>L'IFR n'a pas seulement plafonné. Il impose à l'acquéreur de facturer séparément chaque réseau et chaque catégorie de carte, sauf si le commerçant demande par écrit un taux unique. Dans les deux cas, le commerçant doit pouvoir lire son MSC et l'interchange, séparément.</p>
+      <p>En France, les banques remettent aux commerçants un relevé annuel des frais d'encaissement par carte, le RAFEC, depuis 2012, et un relevé mensuel depuis 2016. Voici celui de la boulangerie du concept 2, qui est en taux unique.</p>
+      <div class="stmt">
+        <div class="stmt-head"><span class="stmt-tag">EXEMPLE FICTIF</span><b>Relevé mensuel des frais d'encaissement par carte</b>Boulangerie · du 01/11/2026 au 30/11/2026<br>Montants en euros. Débit et crédit : cartes de particuliers.</div>
+        <table><thead><tr><th scope="col">Carte</th><th scope="col">Encaissé</th><th scope="col">Interchange</th><th scope="col">Commission</th></tr></thead><tbody><tr><th scope="row">CB débit<small>780 paiements</small></th><td>8 900</td><td class="hl">17,80</td><td>60,10</td></tr><tr><th scope="row">CB crédit<small>60 paiements</small></th><td>900</td><td class="hl">2,70</td><td>5,70</td></tr><tr><th scope="row">Visa débit<small>210 paiements</small></th><td>2 500</td><td class="hl">5,00</td><td>16,70</td></tr><tr><th scope="row">Visa entreprise<small>40 paiements</small></th><td>800</td><td class="hl">7,20</td><td>4,80</td></tr><tr><th scope="row">Mastercard débit<small>110 paiements</small></th><td>1 300</td><td class="hl">2,60</td><td>8,70</td></tr><tr class="tot"><th scope="row">Total cartes<small>1 200 paiements</small></th><td>14 400</td><td class="hl">35,30</td><td>96,00</td></tr><tr><th scope="row" colspan="3">Location du terminal</th><td>20,00</td></tr><tr class="tot"><th scope="row" colspan="3">Total des frais</th><td>116,00</td></tr></tbody></table>
+        <p class="stmt-cap">La commission contient l'interchange : sur 96 €, 35,30 € vont aux banques des clients. Le reste couvre les frais de réseau et l'acquéreur. Sur les cartes d'entreprise, l'interchange (7,20 €) dépasse la commission (4,80 €) : l'acquéreur y perd.</p>
+      </div>
+      <div class="keyfact"><b>À retenir&nbsp;:</b> même en taux unique, le commerçant a droit à son MSC et à l'interchange, au moins chaque mois.</div>
+      <!-- BLOC VOIX validé par Charles (contenu v0.2, 23/12) -->
+      <div class="voix">
+        <div class="voix-kicker">Mon avis</div>
+        Le taux unique, c'est de la prévisibilité. Elle a souvent un prix, surtout pour les petits commerçants : avant de signer, comparez le coût d'un mois complet, pas le taux.
+      </div>
+      <p class="src">Sources : règlement (UE) 2015/751, art. 9 et 12. FBF, bons usages de 2011 et 2015.</p>
+    </div>
+    <div class="cta-zone"><button class="cta" onclick="go(8)">Dernière question</button></div>
+  </section>
+
+  <!-- ============ QUIZ 4 ============ -->
+  <section class="screen" data-step="8">
+    <div class="qnum">QUIZ 4 / 4</div>
+    <div class="question">Un commerçant reçoit chaque mois une facture d'une ligne : « 1,1 % toutes cartes ». Il demande quel interchange il paie. Son acquéreur répond qu'en taux unique il n'y a rien à détailler. Qui a raison ?</div>
+    <div class="options" data-quiz="3" data-answer="3" data-next="9">
+      <button class="opt">L'acquéreur : en taux unique, il n'y a plus d'interchange</button>
+      <button class="opt">L'acquéreur : le détail n'est dû qu'au-delà d'un certain volume</button>
+      <button class="opt">Le commerçant, mais seulement s'il passe en IC++</button>
+      <button class="opt">Le commerçant : son choix de tarif ne lui retire rien</button>
+    </div>
+  </section>
+
+  <!-- ============ SCORE ============ -->
+  <section class="screen" data-step="9">
+    <div>
+      <div class="kicker">Épisode terminé</div>
+      <div class="score-big" id="scoreval">–</div>
+      <div class="score-label" id="scoremsg">SCORE</div>
+      <div class="stats">
+        <div class="stat"><b id="stat-score">–</b><span>SCORE</span></div>
+        <div class="stat"><b id="stat-time">–</b><span>TEMPS</span></div>
+        <div class="stat"><b id="stat-best">–</b><span>SÉRIE MAX</span></div>
+      </div>
+      <div class="recap-list" id="recaplist">
+        <div class="recap-item" data-q="0">IC++, IC+ ou taux unique : trois écritures, pas le même porteur du risque de mix.</div>
+        <div class="recap-item" data-q="1">Le taux effectif ajoute le fixe et les frais hors transaction.</div>
+        <div class="recap-item" data-q="2">L'IFR plafonne l'interchange ; les frais de réseau n'ont aucun plafond.</div>
+        <div class="recap-item" data-q="3">Le détail est un droit ; le taux unique se demande par écrit.</div>
+      </div>
+      <div class="teaser">
+        <div class="kicker">Fin de la saison 1</div>
+        <b>À venir · Examen de saison 1</b> – Dix épisodes, un paiement de bout en bout. Chaque question en mobilisera plusieurs.
+        <form id="ep-signup" novalidate>
+          <input type="email" name="email_address" placeholder="votre@email.fr" required autocomplete="email" inputmode="email">
+          <button type="submit">Recevoir l'examen</button>
+        </form>
+        <p class="sub-ok" id="ep-signup-ok" role="status"></p>
+        <p class="sub-note">Un email par épisode, rien d'autre. Double opt-in, désinscription en un clic.</p>
+      </div>
+      <p class="suggest"><a href="/episodes/s1e09.html">← Épisode précédent : Le chargeback</a></p>
+      <p class="suggest">Une notion du paiement qui vous &eacute;chappe encore&nbsp;?<br>
+        <a href="mailto:bonjour@paiement-decrypte.fr?subject=Proposition%20de%20sujet&amp;body=Le%20sujet%20ou%20l%27outil%20que%20j%27aimerais%20voir%20d%C3%A9crypt%C3%A9%20%3A%0A%0A">Proposez le prochain sujet</a>
+      </p>
+    </div>
+    <div class="cta-zone">
+      <button class="cta" id="sharebtn" onclick="shareScore()">Partager mon score</button>
+      <button class="cta ghost" onclick="location.reload()">Refaire l'épisode</button>
+    </div>
+  </section>
+
+</div>
+
+<!-- Feedback sheet -->
+<div class="sheet" id="sheet" aria-live="polite">
+  <div class="sheet-inner">
+    <div class="sheet-title" id="sheet-title"></div>
+    <div class="sheet-text" id="sheet-text"></div>
+    <button class="cta" id="sheet-cta"></button>
+  </div>
+</div>
+
+<script src="../assets/telemetry.js"></script>
+<script src="../assets/progress.js"></script>
+<script src="../assets/gamify.js?v=1"></script>
+<script src="../assets/subscribe.js"></script>
+<script>
+  // ===== MOTEUR D'EPISODE - NE PAS MODIFIER SANS RAISON =====
+  // Seuls EXPLAIN, le bloc « moment interactif » et SHARE_TITLE changent d'un episode a l'autre.
+  const EP = document.body.dataset.ep;                 // ex. "s1e03"
+  const SHARE_TITLE = "S1 · E10 · Le prix d'un paiement";
+
+  const PDT = window.PD || { track(){}, screen(){}, complete(){} };
+  const PDP = window.PDProgress || { save(){}, load(){return null}, clear(){} };
+  PDT.track('page_open');
+
+  let current = 0, score = 0, streakNow = 0, streakBest = 0, t0 = null;
+  const results = [null,null,null,null];
+  const order = ['cover','1','2','3','4','5','6','7','8','9'];
+
+  const segWrap = document.getElementById('segments');
+  for(let i=0;i<9;i++){const d=document.createElement('div');d.className='seg';segWrap.appendChild(d)}
+
+  function start(){ t0 = Date.now(); PDP.save(EP, {completed:false}); PDT.track('ep_start'); go(1); }
+
+  function go(n){
+    current = n;
+    PDT.screen(order[n]);
+    if(n > 0 && order[n] !== '9'){
+      PDP.save(EP, {screen:n, score, streakBest, results, elapsed: t0 ? Date.now()-t0 : 0});
+    }
+    document.getElementById('sheet').classList.remove('show','good','bad');
+    document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));
+    document.querySelector(`[data-step="${order[n]}"]`).classList.add('active');
+    document.getElementById('topbar').style.visibility = n===0 ? 'hidden' : 'visible';
+    document.querySelectorAll('.seg').forEach((s,i)=>{
+      s.classList.toggle('done', i < n-1);
+      s.classList.toggle('now', i === n-1);
+    });
+    if(order[n]==='9') showScore();
+    window.scrollTo(0,0);
+  }
+
+  // ---- Quiz : 1 entree par question, dans l'ordre. `bad` doit contenir la bonne reponse en <b>. ----
+  const EXPLAIN = [
+    {good:"Oui. L'IFR ne plafonne pas les cartes d'entreprise. En IC++, leur interchange arrive tel quel sur la facture.", bad:"<b>Celui en IC++.</b> Le taux unique ne dépend pas des cartes utilisées. Et les cartes d'entreprise échappent au plafond européen."},
+    {good:"Oui. A coûte 0,040 € par paiement, B 0,032 €.", bad:"<b>B.</b> Sur 4 €, A coûte 0,040 € par paiement, B 0,032 €. Un taux bas avec un fixe se compare au panier moyen."},
+    {good:"Oui. L'interchange est plafonné, mais les frais de réseau sont fixés par chaque réseau. En IC++, leurs hausses passent telles quelles sur la facture.", bad:"<b>Les réseaux de cartes ont revu leurs tarifs.</b> L'IFR ne plafonne que l'interchange, et ses plafonds n'ont pas bougé."},
+    {good:"Oui. Le taux unique change la façon de facturer, pas le droit à l'information.", bad:"<b>Le commerçant.</b> L'interchange est toujours payé, et l'acquéreur doit l'indiquer, au moins chaque mois."}
+  ];
+  const GOOD_TITLES = ["Exact !","Bien vu !","Sans faute !","Précisément !"];
+  const BAD_TITLES = ["L'IC++ suit la carte","Le fixe a gagné","Un plafond, une seule ligne","L'interchange est toujours là"];
+
+  document.querySelectorAll('.options').forEach(block=>{
+    const qi = +block.dataset.quiz, ans = +block.dataset.answer, next = +block.dataset.next;
+    block.querySelectorAll('.opt').forEach((btn,i)=>{
+      btn.addEventListener('click',()=>{
+        block.querySelectorAll('.opt').forEach(b=>b.disabled=true);
+        const good = i===ans;
+        results[qi] = good;
+        PDT.track('quiz_answer', {quiz:qi, choice:i, correct:good});
+        if(good){ score++; streakNow++; streakBest = Math.max(streakBest,streakNow); } else { streakNow = 0; }
+        btn.classList.add(good?'correct':'wrong');
+        if(!good) block.querySelectorAll('.opt')[ans].classList.add('correct');
+        if(navigator.vibrate) navigator.vibrate(good ? 20 : [30,40,30]);
+        const st = document.getElementById('streak');
+        if(streakNow >= 2){ st.textContent = '\u2713 \u00d7' + streakNow; st.classList.add('on'); } else { st.classList.remove('on'); }
+        const sheet = document.getElementById('sheet');
+        document.getElementById('sheet-title').textContent =
+          good ? '\u2713 ' + GOOD_TITLES[Math.min(streakNow-1,3)] : '\u2717 ' + BAD_TITLES[qi];
+        document.getElementById('sheet-text').innerHTML = good ? EXPLAIN[qi].good : EXPLAIN[qi].bad;
+        const cta = document.getElementById('sheet-cta');
+        cta.textContent = next===9 ? 'Voir mon score' : 'Continuer';
+        cta.onclick = ()=>go(next);
+        sheet.classList.add('show', good?'good':'bad');
+        sheet.classList.remove(good?'bad':'good');
+      });
+    });
+  });
+
+  // ---- MOMENT INTERACTIF (pattern SLIDER, « le pari ») ----
+  // Unité du curseur : centième de point de %. Réponse : 116 € / 14 400 € = 0,81 %.
+  const range = document.getElementById('betrange');
+  const betval = document.getElementById('betval');
+  let betDone = false;
+  function fmtVal(v){ return (v/100).toFixed(2).replace('.', ',') + ' %'; }
+  range.addEventListener('input', ()=>{ betval.textContent = fmtVal(+range.value); });
+  range.addEventListener('change', ()=>{ if(!betDone) revealBet(); });
+  function revealBet(){
+    betDone = true;
+    const g = +range.value;
+    PDT.track('interactive_used', {guess: g});
+    range.disabled = true;
+    const verdict = g<=60 ? "Le pourcentage du contrat n'explique que 72 € sur 116."
+                  : g<=95 ? "Bien vu : le fixe et la location font plus d'un tiers de la facture."
+                  : "Votre pari est au-dessus du réel, mais l'intuition est bonne : le taux du contrat ne fait pas tout.";
+    document.getElementById('betcap').innerHTML = "<b>0,81 %.</b> Pourcentage 72 €, fixe 24 €, location 20 € : 116 € pour 14 400 € encaissés." + ' ' + verdict;
+    document.getElementById('betfact').style.display = 'block';
+    document.getElementById('next-bet').disabled = false;
+  }
+
+  // ---- Figure animée du concept 1 : joue seule à l'affichage, un bouton pour la revoir ----
+  (function(){
+    const fig = document.getElementById('fig'), btn = document.getElementById('figbtn');
+    const still = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    let timer = null;
+    function play(){ clearTimeout(timer); fig.classList.remove('b'); timer = setTimeout(()=>fig.classList.add('b'), 2200); }
+    if(still || !('IntersectionObserver' in window)){ fig.classList.add('b'); btn.style.display = 'none'; return; }
+    btn.addEventListener('click', play);
+    const io = new IntersectionObserver(es=>{ if(es.some(e=>e.isIntersecting)){ io.disconnect(); play(); } }, {threshold:.6});
+    io.observe(fig);
+  })();
+
+  // ---- Score ----
+  function fmtTime(ms){ const s = Math.round(ms/1000); return Math.floor(s/60) + ':' + String(s%60).padStart(2,'0'); }
+  function showScore(){
+    PDT.complete({score, totalMs: t0 ? Date.now()-t0 : null, streakBest});
+    PDP.save(EP, {completed:true, screen:9, score, streakBest, results});
+    document.getElementById('scoreval').textContent = score + " / 4";
+    const missed = results.map((r,i)=>r===false?i+1:null).filter(Boolean);
+    const relire = missed.length===1 ? "RELISEZ LE CONCEPT "+missed[0]
+                 : "RELISEZ LES CONCEPTS "+missed.slice(0,-1).join(", ")+" ET "+missed[missed.length-1];
+    const msg = score===4 ? "SANS FAUTE \u2013 NIVEAU EXPERT" :
+                score>=3 ? "SOLIDE \u2013 "+relire+" ET C'EST PARFAIT" :
+                score>=2 ? "CORRECT \u2013 "+relire : "\u00c0 REVOIR \u2013 REFAITES L'\u00c9PISODE";
+    document.getElementById('scoremsg').textContent = msg;
+    document.getElementById('stat-score').textContent = score + '/4';
+    document.getElementById('stat-time').textContent = t0 ? fmtTime(Date.now()-t0) : '\u2013';
+    document.getElementById('stat-best').textContent = '\u00d7' + streakBest;
+    document.querySelectorAll('.recap-item').forEach(el=>{
+      const r = results[+el.dataset.q];
+      if(r===true) el.classList.add('ok');
+      if(r===false) el.classList.add('ko');
+    });
+    if(score===4) confetti();
+  }
+
+  function confetti(){
+    const c = document.createElement('div'); c.className = 'confetti';
+    const colors = ['#1F4FD8','#17B587','#E85C4A','#0E1B2C'];
+    for(let i=0;i<36;i++){
+      const p = document.createElement('i');
+      p.style.left = (Math.random()*100)+'%';
+      p.style.background = colors[i%4];
+      p.style.animationDelay = (Math.random()*0.9)+'s';
+      p.style.animationDuration = (2+Math.random()*1.4)+'s';
+      c.appendChild(p);
+    }
+    document.body.appendChild(c);
+    setTimeout(()=>c.remove(), 4500);
+  }
+
+  // ---- Partage facon Wordle ----
+  function shareScore(){
+    const grid = results.map(r=>r?'\u{1F7E9}':'\u{1F7E5}').join('');
+    const time = t0 ? fmtTime(Date.now()-t0) : '';
+    const txt = `${SHARE_TITLE} \u2013 ${score}/4 ${grid} en ${time}\nMicro-formation paiement, 5 min.\npaiement-decrypte.fr`;
+    const btn = document.getElementById('sharebtn');
+    const isMobile = (navigator.userAgentData && navigator.userAgentData.mobile) || /Android|iPhone|iPad|iPod/i.test(navigator.userAgent);
+    if(isMobile && navigator.share){
+      navigator.share({text:txt}).catch(()=>{});
+    } else {
+      if(navigator.clipboard && navigator.clipboard.writeText){ navigator.clipboard.writeText(txt).catch(()=>{}); }
+      btn.textContent = 'Copi\u00e9 \u2713 \u2013 votre post LinkedIn est pr\u00eat';
+      setTimeout(()=>btn.textContent='Partager mon score', 3000);
+      window.open('https://www.linkedin.com/feed/?shareActive=true&text='+encodeURIComponent(txt), '_blank', 'noopener');
+    }
+    PDT.track('share', {score});
+  }
+
+  // ---- Abonnement fin d'episode ----
+  if(window.PDSubscribe){
+    PDSubscribe.bind(document.getElementById('ep-signup'), function(ok, msg){
+      var el = document.getElementById('ep-signup-ok');
+      el.textContent = ok ? 'Presque fait ! Confirmez via l\'email qui vient de partir.' : (msg || 'Une erreur est survenue \u2013 r\u00e9essayez.');
+      el.style.color = ok ? '' : '#E85C4A';
+      el.classList.add('show');
+      if(ok) PDT.track('subscribe_ok');
+    });
+  }
+
+  // ---- Reprise ----
+  (function(){
+    const p = PDP.load(EP);
+    if(!p || p.completed || !(p.screen > 0)) return;
+    const QUIZ_NEXT = {2:3, 4:5, 6:7, 8:9};
+    const QUIZ_IDX  = {2:0, 4:1, 6:2, 8:3};
+    let target = p.screen;
+    if(QUIZ_IDX[target] !== undefined && p.results && p.results[QUIZ_IDX[target]] !== null){ target = QUIZ_NEXT[target]; }
+    const b = document.getElementById('resumebtn');
+    b.textContent = 'Reprendre o\u00f9 j\'en \u00e9tais';
+    b.style.display = 'block';
+    b.onclick = ()=>{
+      score = p.score || 0; streakBest = p.streakBest || 0;
+      (p.results || []).forEach((r,i)=>{ results[i] = r; });
+      t0 = Date.now() - (p.elapsed || 0);
+      PDT.track('resume', {screen: target});
+      go(target);
+    };
+  })();
+</script>
+</body>
+</html>

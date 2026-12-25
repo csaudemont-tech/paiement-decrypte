@@ -225,4 +225,14 @@
     <xhtml:link rel="alternate" hreflang="fr" href="https://paiement-decrypte.fr/episodes/s1e09.html"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://paiement-decrypte.fr/en/episodes/s1e09.html"/>
   </url>
+  <url>
+    <loc>https://paiement-decrypte.fr/episodes/s1e10.html</loc>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://paiement-decrypte.fr/episodes/s1e10.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://paiement-decrypte.fr/en/episodes/s1e10.html"/>
+  </url>
+  <url>
+    <loc>https://paiement-decrypte.fr/en/episodes/s1e10.html</loc>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://paiement-decrypte.fr/episodes/s1e10.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://paiement-decrypte.fr/en/episodes/s1e10.html"/>
+  </url>
 </urlset>
