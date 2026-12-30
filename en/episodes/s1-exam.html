@@ -1,0 +1,373 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Season 1 exam – Paiement Décrypté</title>
+<meta name="description" content="Ten games to check what stayed with you from the ten episodes: the route of a card payment, who earns what on €100, disputes and their deadlines. In two parts, with instant answers.">
+<link rel="canonical" href="https://paiement-decrypte.fr/en/episodes/s1-exam.html">
+<link rel="alternate" hreflang="fr" href="https://paiement-decrypte.fr/episodes/s1-examen.html">
+<link rel="alternate" hreflang="en" href="https://paiement-decrypte.fr/en/episodes/s1-exam.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Paiement Décrypté">
+<meta property="og:locale" content="en_US">
+<meta property="og:url" content="https://paiement-decrypte.fr/en/episodes/s1-exam.html">
+<meta property="og:title" content="Season 1 exam – Paiement Décrypté">
+<meta property="og:description" content="Ten games on card payments, in two parts. Every answer is explained.">
+<meta property="og:image" content="https://paiement-decrypte.fr/assets/og-en.png?v=e128a3c6">
+<meta property="og:image:width" content="2400">
+<meta property="og:image:height" content="1254">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://paiement-decrypte.fr/assets/og-en.png?v=e128a3c6">
+<link rel="icon" type="image/svg+xml" href="../../assets/favicon.svg">
+<style>
+@font-face{font-family:'BG';src:url('../../assets/fonts/bricolage-grotesque-var.woff2') format('woff2');font-weight:200 800;font-display:swap}
+@font-face{font-family:'IS';src:url('../../assets/fonts/instrument-sans-var.woff2') format('woff2');font-weight:400 700;font-display:swap}
+@font-face{font-family:'JM';src:url('../../assets/fonts/jetbrains-mono-var.woff2') format('woff2');font-weight:100 800;font-display:swap}
+:root{--bg:#F2F4F8;--ink:#0E1B2C;--soft:#4A5A70;--cobalt:#1F4FD8;--mint:#17B587;--coral:#E85C4A;--line:#D8DEE9;--okbg:#E1F5EE;--kobg:#FCE9E6;color-scheme:light}
+*{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{background:var(--bg);color:var(--ink);font:16px/1.45 'IS',system-ui,sans-serif;display:flex;justify-content:center;overflow-x:clip}
+.app{width:100%;max-width:480px;padding:16px 18px 40px}
+h1,h2{font-family:'BG',system-ui,sans-serif;line-height:1.12;text-wrap:balance}
+h1{font-size:36px;margin:40px 0 12px}h2{font-size:25px;margin:0 0 8px;outline:0}
+p{margin-bottom:10px}button{font:inherit;color:inherit;cursor:pointer;background:none;border:0;text-align:left}
+button:focus-visible{outline:3px solid var(--cobalt);outline-offset:2px}
+.mono{font-family:'JM',monospace;font-size:13px;color:var(--soft)}.hint{color:var(--soft);font-size:14px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+.prog{display:flex;gap:4px;margin:8px 0 20px}.prog i{flex:1;height:6px;border-radius:3px;background:var(--line)}
+.prog .p2{background:var(--mint)}.prog .p1{background:#F0B429}.prog .p0{background:var(--coral)}.prog .cur{background:var(--cobalt)}
+.do{font-weight:700;color:var(--cobalt);margin:4px 0 14px}
+.go{display:block;width:100%;background:var(--cobalt);color:#fff;border-radius:14px;padding:15px;font-weight:700;margin-top:14px;text-align:center}
+.go:disabled{opacity:.35}.go.alt{background:#fff;color:var(--ink);border:1.5px solid var(--line)}
+.item{display:block;width:100%;background:#fff;border:1.5px solid var(--line);border-radius:14px;padding:12px 14px;margin-bottom:8px;min-height:50px;font-weight:600}
+.good{border-color:var(--mint)!important;background:var(--okbg)!important;color:var(--ink)!important}.bad{border-color:var(--coral)!important;background:var(--kobg)!important;color:var(--ink)!important}
+.shake{animation:shake .35s}@keyframes shake{25%{transform:translateX(-7px)}50%{transform:translateX(6px)}75%{transform:translateX(-4px)}}
+.pop{animation:pop .3s ease-out}@keyframes pop{from{transform:scale(.94);opacity:0}}
+.fb{margin-top:16px;background:#fff;border-radius:14px;padding:16px;border:1.5px solid var(--line)}
+.fb b.t{font-family:'BG';font-size:19px;display:block;margin-bottom:4px}.fb a,.end a{color:var(--cobalt)}.fb p:last-child{margin:0}
+.note:empty{display:none}.note{font-size:15px;font-weight:600;margin:12px 0 0}
+.why{list-style:none;margin-top:14px}.why li{border-radius:10px;border:1.5px solid;padding:9px 12px;margin-bottom:6px;font-size:14px}
+/* parties */
+.part{display:block;width:100%;background:#fff;border:1.5px solid var(--line);border-radius:18px;padding:18px;margin-top:12px}
+.part b{font:700 21px/1.2 'BG';display:block;margin:2px 0 4px}.part .grid{font-size:20px;margin:6px 0 0}
+.part .st{color:var(--cobalt);font-weight:700}
+/* ordre */
+.sort{position:relative}
+.sort .item{display:flex;align-items:center;gap:12px;touch-action:none;cursor:grab;user-select:none;-webkit-user-select:none}
+.sort .item::before{content:'';flex:none;width:14px;height:12px;background:linear-gradient(var(--soft) 2px,transparent 2px 5px,var(--soft) 5px 7px,transparent 7px 10px,var(--soft) 10px)}
+.sort .sel{border-color:var(--cobalt)}.sort .drag{position:relative;z-index:3;box-shadow:0 8px 22px #0e1b2c33;border-color:var(--cobalt);cursor:grabbing}
+.sort.end .item{cursor:default;touch-action:auto}.sort.end .item::before{display:none}
+/* ticket */
+.tk{background:#fff;padding:14px 16px 18px;font-family:'JM',monospace;font-size:14px;clip-path:polygon(0 0,100% 0,100% calc(100% - 8px),95% 100%,90% calc(100% - 8px),85% 100%,80% calc(100% - 8px),75% 100%,70% calc(100% - 8px),65% 100%,60% calc(100% - 8px),55% 100%,50% calc(100% - 8px),45% 100%,40% calc(100% - 8px),35% 100%,30% calc(100% - 8px),25% 100%,20% calc(100% - 8px),15% 100%,10% calc(100% - 8px),5% 100%,0 calc(100% - 8px))}
+.tk .head{font:800 22px/1.2 'BG';text-align:center;justify-content:center!important;padding-bottom:14px!important}
+.tk hr{border:0;border-top:2px dashed #A9B4C6;margin:6px 0}
+.tk button{display:flex;justify-content:space-between;gap:10px;width:100%;min-height:44px;align-items:center;padding:4px 8px;border-left:4px solid transparent}
+.tk .tot{font-size:22px;font-weight:800;min-height:56px}.tk .sm{font-size:12px;color:var(--soft)}
+.tk [aria-pressed=true] span{background:var(--ink);color:var(--ink);border-radius:2px}
+.tk.end [aria-pressed=true] span{color:#fff}.tk .good{border-left-color:var(--mint)!important}.tk .bad{border-left-color:var(--coral)!important}
+/* fiches : toutes les questions à l'écran, réponse modifiable jusqu'à la validation */
+.fi{background:#fff;border:1.5px solid var(--line);border-radius:18px;padding:14px;margin-bottom:12px}
+.fi .q{font:700 18px/1.25 'BG';margin:2px 0 12px}
+.opts{display:grid;gap:8px}.opts.seg{grid-template-columns:1fr 1fr 1fr;gap:6px}
+.opts button{display:flex;align-items:center;gap:10px;border:1.5px solid var(--line);background:var(--bg);border-radius:12px;padding:10px 12px;min-height:48px;font-weight:600;line-height:1.25;transition:background .15s,border-color .15s}
+.opts.seg button{flex-direction:column;gap:0;justify-content:center;text-align:center;padding:8px 4px;font-size:15px}
+.opts:not(.seg) button::before{content:'';flex:none;width:18px;height:18px;border-radius:50%;border:2px solid #8291A8;background:#fff}
+.opts [aria-checked=true]{background:var(--cobalt);border-color:var(--cobalt);color:#fff}.opts:not(.seg) [aria-checked=true]::before{border:5px solid #fff;background:var(--cobalt)}
+.end>.opts button{cursor:default}.end>.opts button:not(.good):not(.bad){opacity:.45}
+.opts .good::before,.opts .bad::before{content:'✓'!important;border:0!important;background:none!important;color:#0B6B4F;font-weight:800;width:auto!important;height:auto!important;flex:none}.opts .bad::before{content:'✗'!important;color:#B23A2A}
+.fi .w{font-size:14px;margin:10px 0 0}
+/* portefeuille */
+.wal{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.cc{border-radius:14px;min-height:112px;gap:10px;padding:14px;font-size:18px;color:#fff;display:flex;flex-direction:column;justify-content:space-between;border:3px solid transparent;font-weight:700;line-height:1.2}
+.cc::before{content:'';width:26px;height:19px;border-radius:4px;background:#D9C48A}.cc small{display:block;font-weight:400;font-size:13px;margin-top:3px}
+.c0{background:#27324A}.c1{background:#1F4FD8}.c2{background:#2B6A78}.c3{background:#7A4A2B}
+/* 100 euros */
+.row{display:flex;align-items:center;justify-content:space-between;gap:12px;background:#fff;border:1.5px solid var(--line);border-radius:14px;padding:8px 8px 8px 14px;margin-bottom:8px;min-height:64px;font-weight:700;line-height:1.25}
+.row small{display:block;font-weight:400;color:var(--soft);font-size:13px}
+.slot{flex:none;width:112px;height:46px;border:2px dashed #A9B4C6;border-radius:10px;display:grid;place-items:center}
+.row.over{border-color:var(--cobalt)}
+.pool{display:flex;flex-wrap:wrap;gap:8px;min-height:46px;margin:14px 0 4px;justify-content:center}
+.chip{width:108px;height:44px;border-radius:10px;background:var(--ink);color:#fff;font:700 16px 'JM',monospace;text-align:center;touch-action:none;cursor:grab;user-select:none;-webkit-user-select:none}
+.chip.drag{position:relative;z-index:5;box-shadow:0 8px 22px #0e1b2c55}
+.slot .chip{margin:-2px}
+/* duel */
+.duel{display:grid;gap:10px}.duel button{background:#fff;border:2px solid var(--line);border-radius:18px;padding:18px;min-height:112px;font:700 19px/1.25 'BG'}
+.sj{font-weight:700;margin:0 0 10px}.duel .v{display:block;font:700 22px 'JM',monospace;color:var(--cobalt);margin-top:6px;min-height:30px}
+/* swipe */
+.deck{position:relative;height:200px;margin:4px 0 12px}
+.sw{position:absolute;inset:0 26px;background:#fff;border:1.5px solid var(--line);border-radius:20px;padding:22px;display:flex;align-items:center;justify-content:center;text-align:center;font:700 21px/1.25 'BG';touch-action:pan-y;cursor:grab;user-select:none;-webkit-user-select:none}
+.sw.back{transform:scale(.94) translateY(14px);opacity:.6}
+.sw.hintmove{animation:nudge 1.5s .4s ease-in-out 2}@keyframes nudge{25%{transform:translateX(-34px) rotate(-4deg)}65%{transform:translateX(34px) rotate(4deg)}}
+.sw em{position:absolute;top:14px;font:700 14px 'JM',monospace;color:var(--cobalt);border:2px solid;border-radius:6px;padding:2px 8px;opacity:0}
+.sw em.l{right:14px}.sw em.r{left:14px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:10px}.two button{border:1.5px solid var(--cobalt);background:#fff;border-radius:14px;padding:12px 8px;font-weight:700;text-align:center;color:var(--cobalt);min-height:48px}
+/* parcours de la perte */
+.path{list-style:none;margin:14px 0 0 7px;border-left:2px solid var(--coral);padding-left:18px}
+.path li{position:relative;padding:6px 0;animation:pop .35s ease-out both}.path li::before{content:'';position:absolute;left:-25px;top:12px;width:12px;height:12px;border-radius:50%;background:var(--coral)}
+.home{display:inline-block;font-size:14px;color:var(--soft);text-decoration:none;padding:10px 0;min-height:44px}.home.alt{float:right}.home:hover{color:var(--cobalt);text-decoration:underline}
+.kit{background:var(--ink);color:#C9D4E4;border-radius:14px;padding:18px;margin-top:20px}.kit b{color:#fff;font:700 18px/1.25 'BG'}.kit form{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 8px}.kit input{flex:1 1 180px;min-width:0;font:inherit;padding:11px 12px;border-radius:10px;border:1px solid #5B6C86;background:#16283F;color:#fff}.kit input:focus-visible{outline:3px solid #8FA9EE}.kit button{background:var(--mint);color:var(--ink);font-weight:700;border-radius:10px;padding:11px 16px}.kit p{font-size:13px;margin:0}.kit .ok:empty{display:none}.kit .ok{color:#fff;margin-bottom:6px;font-size:14px}
+/* fin */
+.score{font:800 72px/1 'BG';margin:14px 0 8px}.score small{font-size:30px;color:var(--soft)}.end .grid{font-size:26px;margin-bottom:12px}
+</style>
+</head>
+<body data-ep="s1exam-en">
+<main class="app" id="app"></main>
+<script src="../../assets/telemetry.js"></script>
+<script src="../../assets/subscribe.js"></script>
+<script>
+const app=document.getElementById('app');
+const PDT=window.PD||{track(){},screen(){},complete(){}};
+const el=(tag,cls,html)=>{const e=document.createElement(tag);if(cls)e.className=cls;if(html!=null)e.innerHTML=html;return e};
+const btn=(cls,html,fn)=>{const b=el('button',cls,html);b.type='button';if(fn)b.onclick=fn;return b};
+const shake=b=>{b.classList.remove('shake');void b.offsetWidth;b.classList.add('shake')};
+let lang='fr';const u=k=>UI[lang][k];
+const epLink=n=>`<a href="s1e${n}.html" target="_blank" rel="noopener">E${n}</a>`;
+const live=()=>{const n=el('p','note');n.setAttribute('aria-live','polite');return n};
+const recap=(box,list)=>{const ul=el('ul','why pop');list.forEach(([ok,t,w])=>ul.append(el('li',ok?'good':'bad',`<b>${t}</b> ${w}`)));box.append(ul)};
+const mix=(a,ord)=>ord.map(k=>a[k]);
+
+/* Chaque jeu appelle done(erreurs) : 0 = 2 points, 1 = 1 point, sinon 0. */
+
+/* Une bonne réponse, deux essais */
+function choix(all,answer,note,onEnd){let err=0,over=false;
+  all.forEach((b,n)=>b.onclick=()=>{if(over||b.classList.contains('bad'))return;
+    if(n!==answer){err++;b.classList.add('bad');shake(b);if(err<2){note.textContent=u('no');return}}
+    over=true;note.textContent='';all[answer].classList.add('good');onEnd(err)})}
+
+/* Remettre dans l'ordre : glisser, ou toucher puis toucher, ou flèches du clavier */
+function ordre(box,{steps,start},done){
+  const L=el('div','sort'),note=live();let tries=0,over=false,sel=null;
+  const clear=()=>{[...L.children].forEach(x=>x.classList.remove('good','bad'));note.textContent=''};
+  const unsel=()=>{if(sel){sel.classList.remove('sel');sel=null}};
+  start.forEach(id=>{const b=btn('item',steps[id]);b.dataset.id=id;let y0=null,moved=false;
+    b.onpointerdown=e=>{if(over||e.button)return;y0=e.clientY;moved=false;b.setPointerCapture(e.pointerId)};
+    b.onpointermove=e=>{if(y0==null)return;let dy=e.clientY-y0;if(!moved){if(Math.abs(dy)<6)return;moved=true;unsel();clear();b.classList.add('drag')}
+      const h=b.offsetHeight/2;let n=b.nextElementSibling,p=b.previousElementSibling;
+      if(n&&dy>n.offsetHeight/2+8){y0+=n.offsetHeight+8;L.insertBefore(n,b)}
+      else if(p&&-dy>p.offsetHeight/2+8){y0-=p.offsetHeight+8;L.insertBefore(p,b.nextSibling)}
+      b.style.transform=`translateY(${e.clientY-y0}px)`};
+    b.onpointerup=b.onpointercancel=()=>{y0=null;b.style.transform='';b.classList.remove('drag')};
+    b.onclick=()=>{if(over)return;if(moved){moved=false;return}
+      if(!sel){sel=b;b.classList.add('sel');return}
+      if(sel!==b){clear();const a=[...L.children];L.insertBefore(sel,a.indexOf(sel)<a.indexOf(b)?b.nextSibling:b)}unsel()};
+    b.onkeydown=e=>{if(over)return;const n=b.nextElementSibling,p=b.previousElementSibling;
+      if(e.key==='ArrowDown'&&n)L.insertBefore(n,b);else if(e.key==='ArrowUp'&&p)L.insertBefore(p,b.nextSibling);else return;e.preventDefault();clear();unsel()};
+    L.append(b)});
+  const go=btn('go',u('vOrder'),()=>{unsel();const a=[...L.children],ok=a.filter((x,k)=>{const g=+x.dataset.id===k;x.classList.remove('good','bad');x.classList.add(g?'good':'bad');return g}).length;
+    if(ok<a.length&&++tries<2){note.textContent=u('nOrder')(ok,a.length);return}
+    over=true;L.classList.add('end');go.remove();note.textContent='';
+    if(ok<a.length){note.textContent=u('okOrder');box.insertBefore(note,L);a.sort((x,y)=>x.dataset.id-y.dataset.id).forEach(x=>{x.classList.remove('bad','good');L.append(x)})}
+    done(ok<a.length?2:tries)});
+  box.append(L,note,go);
+}
+function ticket(box,{lines},done){
+  const T=el('div','tk'),all=[];let over=false;
+  lines.forEach(([a,p,,c,sep])=>{if(sep)T.append(el('hr'));const b=btn(c||'',`<span>${a}</span>${p?`<span>${p}</span>`:''}`,()=>{if(over)return;b.setAttribute('aria-pressed',b.getAttribute('aria-pressed')!=='true');go.disabled=!all.some(x=>x.getAttribute('aria-pressed')==='true')});b.setAttribute('aria-pressed','false');all.push(b);T.append(b)});
+  const go=btn('go',u('v'),()=>{over=true;go.remove();T.classList.add('end');let err=0;const miss=[];
+    all.forEach((b,n)=>{const on=b.getAttribute('aria-pressed')==='true',ok=on===lines[n][2];if(!ok){err++;miss.push([false,lines[n][0]+u('col'),u(lines[n][2]?'tkNo':'tkYes')])}b.classList.add(ok?'good':'bad')});
+    if(miss.length)recap(box,miss);done(err)});go.disabled=true;box.append(T,go);
+}
+/* Suite de questions à un seul toucher : l'écran avance tout seul, les explications arrivent à la fin */
+function serie(box,rounds,render,done){
+  let k=0,err=0;const zone=el('div'),log=[];box.append(zone);
+  const next=()=>{zone.innerHTML='';if(k===rounds.length){zone.remove();recap(box,log);return done(err)}
+    const r=rounds[k];let over=false;
+    render(zone,r,k,(b,ok,good,wait)=>{if(over)return;over=true;if(!ok){err++;b.classList.add('bad')}good.classList.add('good');log.push([ok,r.t,r.w]);k++;setTimeout(()=>zone.isConnected&&next(),wait||900)})};
+  next();
+}
+function fiches(box,{opts,seg,items},done){
+  const pick=[],F=[];let over=false;
+  items.forEach((r,k)=>{const f=el('div','fi');f.append(el('p','mono',r.who),el('p','q',`${u('q')[0]}${r.q}${u('q')[1]}`));const o=el('div','opts'+(seg?' seg':''));o.setAttribute('role','radiogroup');o.setAttribute('aria-label',r.q);
+    const all=opts.map((t,n)=>{const b=btn('',`<span>${t}</span>`,()=>{if(over)return;pick[k]=n;all.forEach((x,m)=>x.setAttribute('aria-checked',m===n));go.disabled=items.some((_,j)=>pick[j]==null)});b.setAttribute('role','radio');b.setAttribute('aria-checked','false');return b});
+    o.append(...all);f.append(o);F.push([f,all]);box.append(f)});
+  const go=btn('go',u('v'),()=>{over=true;go.remove();let err=0;F.forEach(([f,all],k)=>{const r=items[k];f.classList.add('end');all.forEach(b=>b.setAttribute('aria-checked','false'));if(pick[k]!==r.a){err++;all[pick[k]].classList.add('bad')}all[r.a].classList.add('good');f.append(el('p','w pop',r.w))});done(err)});go.disabled=true;box.append(go);
+}
+const duel=(box,{rounds},done)=>serie(box,rounds,(z,r,k,hit)=>{
+  z.append(el('p','mono',`Duel ${k+1} / ${rounds.length}`),el('p','sj',r.s));const d=el('div','duel pop');
+  const all=r.o.map(([t],n)=>btn('',`${t}<span class="v"></span>`,()=>{all.forEach((b,m)=>b.querySelector('.v').textContent=r.o[m][1]);hit(all[n],n===r.a,all[r.a],1900)}));d.append(...all);z.append(d)},done);
+
+function portefeuille(box,{cards,answer},done){
+  const w=el('div','wal'),note=live(),all=cards.map(([t],n)=>btn('cc c'+n,`<span>${t}</span>`));w.append(...all);box.append(w,note);
+  choix(all,answer,note,err=>{recap(box,cards.map(([t,why])=>[true,t+u('col'),why]));done(err)});
+}
+function cent(box,{rows,start},done){
+  const R=[],pool=el('div','pool'),note=live();let tries=0,over=false;
+  const wrap=el('div');rows.forEach(([n])=>{const r=el('div','row',`<span>${n}</span>`),sl=el('div','slot');r.append(sl);R.push(r);wrap.append(r)});
+  const slot=r=>r.querySelector('.slot'),check=()=>go.disabled=R.some(r=>!slot(r).firstChild);
+  const put=(c,r)=>{r.classList.remove('good','bad');note.textContent='';const old=slot(r).firstChild;if(old&&old!==c){const from=c.closest('.slot');(from||pool).append(old)}slot(r).append(c);check()};
+  mix(rows.map((r,n)=>[r[1],n]),start).forEach(([v,n])=>{const c=btn('chip',v);c.dataset.id=n;let x0=null,y0,moved=false,tgt=null;
+    c.onpointerdown=e=>{if(over||e.button)return;x0=e.clientX;y0=e.clientY;moved=false;c.setPointerCapture(e.pointerId)};
+    c.onpointermove=e=>{if(x0==null)return;const dx=e.clientX-x0,dy=e.clientY-y0;if(!moved&&Math.hypot(dx,dy)<6)return;moved=true;c.classList.add('drag');c.style.transform=`translate(${dx}px,${dy}px)`;
+      tgt=R.find(r=>{const b=r.getBoundingClientRect();return e.clientX>b.left&&e.clientX<b.right&&e.clientY>b.top&&e.clientY<b.bottom})||null;R.forEach(r=>r.classList.toggle('over',r===tgt))};
+    c.onpointerup=c.onpointercancel=()=>{if(x0==null)return;x0=null;c.style.transform='';c.classList.remove('drag');R.forEach(r=>r.classList.remove('over'));if(moved){if(tgt)put(c,tgt);else{pool.append(c);check()}}tgt=null};
+    c.onclick=()=>{if(over)return;if(moved){moved=false;return}if(c.closest('.slot')){c.closest('.row').classList.remove('good','bad');pool.append(c);check()}else{const r=R.find(r=>!slot(r).firstChild);if(r)put(c,r)}};
+    pool.append(c)});
+  const go=btn('go',u('vCent'),()=>{let bad=0;R.forEach((r,n)=>{const ok=+slot(r).firstChild.dataset.id===n;if(!ok)bad++;r.classList.remove('good','bad');r.classList.add(ok?'good':'bad')});
+    if(bad&&++tries<2){note.textContent=u('nCent')(rows.length-bad,rows.length);return}
+    over=true;go.remove();pool.remove();note.textContent='';
+    if(bad){note.textContent=u('okCent');box.insertBefore(note,wrap);const cs=[...wrap.querySelectorAll('.chip')];cs.forEach(c=>{slot(R[c.dataset.id]).append(c)});R.forEach(r=>r.classList.remove('good','bad'))}
+    done(bad?2:tries)});go.disabled=true;
+  box.append(wrap,pool,note,go);
+}
+function swipe(box,{bins,cards},done){
+  let k=0,err=0,busy=false;const log=[],deck=el('div','deck'),two=el('div','two');box.append(deck,two);
+  const answer=n=>{if(busy||k>=cards.length)return;busy=true;const c=cards[k],ok=n===c[1],top=deck.querySelector('.top');if(!ok)err++;log.push([ok,`${c[0]}${u('col')} ${bins[c[1]].toLowerCase()}.`,c[2]]);
+    top.classList.remove('hintmove');top.classList.add(ok?'good':'bad');
+    setTimeout(()=>{top.style.transition='transform .3s,opacity .3s';top.style.transform=`translateX(${n?380:-380}px) rotate(${n?16:-16}deg)`;top.style.opacity=0},250);
+    setTimeout(()=>{if(!deck.isConnected)return;k++;busy=false;if(k<cards.length)draw();else{deck.remove();two.remove();recap(box,log);done(err)}},600)};
+  bins.forEach((b,n)=>two.append(btn('',n?b+' →':'← '+b,()=>answer(n))));
+  const draw=()=>{deck.innerHTML='';if(cards[k+1])deck.append(el('div','sw back'));
+    const c=el('div','sw top'+(k?'':' hintmove'),`<em class="l">${bins[0]}</em><em class="r">${bins[1]}</em>${cards[k][0]}`);deck.append(c);let x0=null,dx=0;const[l,r]=c.querySelectorAll('em');
+    const tag=()=>{l.style.opacity=dx<-20?1:0;r.style.opacity=dx>20?1:0};
+    c.onpointerdown=e=>{if(busy)return;c.classList.remove('hintmove');x0=e.clientX;dx=0;c.setPointerCapture(e.pointerId);c.style.transition='none'};
+    c.onpointermove=e=>{if(x0==null||busy)return;dx=e.clientX-x0;c.style.transform=`translateX(${dx}px) rotate(${dx/18}deg)`;tag()};
+    c.onpointerup=c.onpointercancel=e=>{if(x0==null)return;x0=null;if(e.type==='pointerup'&&Math.abs(dx)>60)answer(dx>0?1:0);else{dx=0;tag();c.style.transition='transform .2s';c.style.transform=''}}};
+  draw();
+}
+function perte(box,{who,answer,path},done){
+  const note=live(),all=who.map(t=>btn('item',t));box.append(...all,note);
+  choix(all,answer,note,err=>{const p=el('ol','path');path.forEach((t,n)=>{const li=el('li','',t);li.style.animationDelay=n*.45+'s';p.append(li)});box.append(p);done(err)});
+}
+
+const UI={
+fr:{title:'Examen de saison 1 – Paiement Décrypté',kick:'Saison 1 · 10 jeux',h1:'Examen de saison 1',intro:'Dix épisodes, dix jeux, en deux parties. Commencez par celle que vous voulez.',part:'Partie',game:'jeu',games:'jeux',start:'Commencer',again:'Rejouer',rule:'Sans faute : 2 points. Une erreur : 1 point.',
+ no:'Non. Encore un essai.',v:'Valider',vOrder:'Valider l’ordre',nOrder:(a,b)=>`${a} étape${a>1?'s':''} sur ${b} à la bonne place. Encore un essai.`,okOrder:'Le bon ordre :',vCent:'Valider la répartition',nCent:(a,b)=>`${a} montant${a>1?'s':''} sur ${b} à la bonne place. Encore un essai.`,okCent:'La bonne répartition :',
+ tkNo:'l’émetteur ne le reçoit pas.',tkYes:'l’émetteur le reçoit.',col:' :',q:['« ',' »'],res:['À revoir','Presque : 1 point','Sans faute : 2 points'],read:'Relire :',next:'Jeu suivant',see:'Voir le score',ver:['Cette partie mérite un second passage.','Les mécanismes sont là, il reste des détails à revoir.','Vous maîtrisez cette partie.'],whole:'Examen complet :',copy:'Copier mon résultat',nocopy:'Copie impossible, sélectionnez le texte',copied:'Copié',home:'Retour au début',all:'← Tous les épisodes',allHref:'/#formation',alt:'English',altHref:'/en/episodes/s1-exam.html',url:'https://paiement-decrypte.fr/episodes/s1-examen.html',kitT:'La suite par email',kitB:'Recevoir les suivants',kitP:'votre@email.fr',kitN:'Un email par épisode, rien d’autre. Double opt-in, désinscription en un clic.',kitOk:'Presque fait ! Confirmez via l’email qui vient de partir.',kitKo:'Une erreur est survenue, réessayez.'},
+en:{title:'Season 1 exam – Paiement Décrypté',kick:'Season 1 · 10 games',h1:'Season 1 exam',intro:'Ten episodes, ten games, in two parts. Start with whichever you like.',part:'Part',game:'game',games:'games',start:'Start',again:'Play again',rule:'No mistakes: 2 points. One mistake: 1 point.',
+ no:'No. One more try.',v:'Submit',vOrder:'Submit the order',nOrder:(a,b)=>`${a} of ${b} steps in the right place. One more try.`,okOrder:'The right order:',vCent:'Submit the split',nCent:(a,b)=>`${a} of ${b} amounts in the right place. One more try.`,okCent:'The right split:',
+ tkNo:'the issuer does not receive it.',tkYes:'the issuer receives it.',col:':',q:['“','”'],res:['Worth another look','Almost: 1 point','No mistakes: 2 points'],read:'Read again:',next:'Next game',see:'See my score',ver:['This part deserves a second go.','You have the mechanisms. A few details need another look.','You know this part well.'],whole:'Full exam:',copy:'Copy my result',nocopy:'Copy failed, select the text',copied:'Copied',home:'Back to the start',all:'← All episodes',allHref:'/en/#training',alt:'Français',altHref:'/episodes/s1-examen.html',url:'https://paiement-decrypte.fr/en/episodes/s1-exam.html',kitT:'Get what comes next by email',kitB:'Get the next ones',kitP:'you@email.com',kitN:'One email per episode, nothing else. Double opt-in, one-click unsubscribe.',kitOk:'Almost done! Confirm using the email we just sent.',kitKo:'Something went wrong, please try again.'}};
+
+/* s = situation (facultative), c = consigne, e = ce qu'il faut retenir */
+const D={fr:[
+{t:'Du paiement au versement',d:'Le parcours d’une vente, et ce que chacun y gagne.',M:[
+ {ep:['07','08'],t:'Le parcours d’un paiement',s:'Un client paie 40 € en magasin. Le commerçant envoie ses ventes chaque soir.',c:'Faites glisser les étapes pour les remettre dans l’ordre.',type:ordre,
+  d:{steps:['Le client présente sa carte','Le terminal envoie une demande d’autorisation','L’émetteur accepte la demande d’autorisation','Le terminal affiche « Paiement accepté »','La vente part dans la remise du soir','Le commerçant reçoit l’argent'],start:[3,0,5,2,4,1]},
+  e:'La réponse prend environ deux secondes. L’argent n’arrive qu’après la remise.'},
+ {ep:['07'],t:'Le ticket masqué',s:'Voici le ticket d’un client qui vient de payer par carte.',c:'Masquez les lignes que l’émetteur ne reçoit pas.',type:ticket,
+  d:{lines:[['Supérette du Canal','',false,'head'],['Pâtes complètes','1,90 €',true,'',1],['Vin rouge','8,50 €',true],['Croquettes pour chat','6,60 €',true],['TOTAL','17,00 €',false,'tot',1],['Terminal ID: 04298102','',false,'sm',1],['Payé par puce et code','',false,'sm'],['Points de fidélité','120',true,'sm',1]]},
+  e:'La demande d’autorisation contient le montant, le commerçant, le terminal et la façon dont la carte a été lue. Pas le panier.'},
+ {ep:['01','07','09'],t:'Le standard',c:'Transférez chaque appel à celui qui peut agir.',type:fiches,
+  d:{seg:1,opts:['L’émetteur','L’acquéreur','Le réseau de cartes'],items:[
+   {who:'Un commerçant appelle',q:'Mes clients voient un autre nom que le mien sur leur relevé.',a:1,w:'C’est l’acquéreur qui a enregistré ce nom, c’est lui qui le corrige.'},
+   {who:'Un client appelle',q:'Ma carte est refusée, alors que j’ai de l’argent sur mon compte.',a:0,w:'La carte a ses propres limites, et c’est l’émetteur qui les fixe.'},
+   {who:'Un commerçant appelle',q:'Je veux accepter les cartes UnionPay.',a:1,w:'Un commerçant ne signe pas avec un réseau de cartes. Il passe par son acquéreur.'},
+   {who:'Un client appelle',q:'Il y a un paiement que je n’ai jamais fait.',a:0,w:'Le client le signale à l’émetteur, et c’est l’émetteur qui le rembourse.'}]},
+  e:'Aucun appel ne va au réseau de cartes : il traite avec les émetteurs et les acquéreurs, pas avec leurs clients.'},
+ {ep:['02','04'],t:'Le portefeuille',c:'Touchez la seule carte qui ne génère pas d’interchange.',type:portefeuille,
+  d:{answer:2,cards:[['Visa business','interchange, et sans plafond européen.'],['CB de débit','interchange plafonné à 0,2 %, sauf si le client et le commerçant ont la même banque.'],['American Express','pas d’interchange quand American Express est à la fois l’émetteur et l’acquéreur.'],['Mastercard de crédit','interchange plafonné à 0,3 % pour une carte de particulier européenne.']]},
+  e:'L’interchange va de l’acquéreur à l’émetteur. Quand les deux ne font qu’un, il n’a pas lieu d’être.'},
+ {ep:['02','10'],t:'Suivez les 100 €',s:'Un client paie 100 € en magasin, avec une carte de débit française.',c:'Donnez à chacun le montant qui lui revient.',type:cent,
+  d:{rows:[['Le commerçant','99,50 €'],['L’émetteur','0,20 €'],['L’acquéreur','0,24 €'],['Le réseau de cartes','0,06 €']],start:[2,3,0,1]},
+  e:'0,20 €, c’est l’interchange : 0,2 %, le plafond européen en débit. Avec une carte d’entreprise, ce plafond ne s’applique plus. <span class="hint">Exemple construit : la marge et les frais de réseau sont des ordres de grandeur.</span>'}
+]},
+{t:'Quand ça se passe mal',d:'Litiges, délais, et qui paie à la fin.',M:[
+ {ep:['09'],t:'La vie d’un litige',s:'Un client a payé en ligne, sur le réseau Visa. Son colis n’est jamais arrivé, et le litige va jusqu’au bout.',c:'Faites glisser les étapes pour les remettre dans l’ordre.',type:ordre,
+  d:{steps:['Le client conteste auprès de sa banque','L’émetteur ouvre un chargeback','Le commerçant envoie ses preuves','L’émetteur maintient sa demande','Le réseau de cartes tranche'],start:[2,4,1,3,0]},
+  e:'Chaque étape a son délai. Une réponse trop tardive du commerçant fait perdre le dossier.'},
+ {ep:['09'],t:'La bonne preuve',s:'Deux clients contestent un achat en ligne de 180 €. Le vendeur doit se défendre.',c:'Choisissez la preuve qui répond à ce que dit le client.',type:fiches,
+  d:{opts:['La facture','Le suivi du colis, livré à son adresse','L’authentification 3-D Secure du paiement'],items:[
+   {who:'Premier client',q:'Je n’ai jamais reçu le colis.',a:1,w:'La facture et l’authentification prouvent l’achat, que le client ne conteste pas.'},
+   {who:'Second client',q:'Ce n’est pas moi qui ai payé.',a:2,w:'Elle montre que le client a validé le paiement auprès de sa banque. Le suivi prouve une livraison, pas qui a payé.'}]},
+  e:'Une preuve peut être vraie et ne servir à rien. Elle doit répondre au motif du litige.'},
+ {ep:['05','09'],t:'Le plus long des deux',c:'Cliquez sur l’action qui a le délai le plus long.',type:duel,
+  d:{rounds:[
+   {s:'Un paiement que le client n’a pas fait',o:[['L’émetteur rembourse, une fois la fraude signalée','1 jour ouvrable'],['Le client signale la fraude','13 mois']],a:1,t:'Signaler une fraude : 13 mois.',w:'L’émetteur, lui, rembourse au plus tard le jour ouvrable suivant, sauf s’il soupçonne son client de fraude.'},
+   {s:'Un achat payé en Visa et jamais livré, à compter du paiement',o:[['Contester une cuisine attendue dans 3 mois','environ 7 mois'],['Contester un colis attendu dans 3 jours','environ 4 mois']],a:0,t:'Contester la cuisine : environ 7 mois.',w:'Les 120 jours partent de la date de livraison prévue. Visa fixe un plafond : 540 jours après le traitement du paiement.'},
+   {s:'Le client s’adresse à sa banque',o:[['Contester un colis jamais livré','120 jours'],['Signaler un paiement qu’il n’a pas fait','13 mois']],a:1,t:'Signaler un paiement qu’il n’a pas fait : 13 mois.',w:'Ce délai part du débit. Pour le colis, les 120 jours partent de la livraison prévue.'}]},
+  e:'Le délai dépend du motif, et de la date à partir de laquelle on compte.'},
+ {ep:['03','09','10'],t:'La loi ou le réseau ?',c:'Certaines règles viennent de la loi, d’autres du réseau de cartes. Glissez la carte à gauche pour la loi, à droite pour le réseau.',type:swipe,
+  d:{bins:['La loi','Le réseau'],cards:[
+   ['Le client peut choisir entre CB et Visa sur sa carte',0,'C’est le règlement européen, l’IFR.'],
+   ['Le montant des frais de réseau',1,'Aucun texte européen ne les plafonne.'],
+   ['Le chargeback pour un colis jamais livré',1,'Visa et Mastercard le prévoient, CB non.'],
+   ['Le délai d’un jour ouvrable pour rembourser un client victime de fraude',0,'C’est le Code monétaire et financier, qui transpose la DSP2. Le chargeback pour fraude, lui, se joue entre l’émetteur et l’acquéreur.']]},
+  e:'La loi fixe ce que l’émetteur doit à son client. Le réseau de cartes fixe ce que l’émetteur peut reprendre à l’acquéreur.'},
+ {ep:['05'],t:'Qui perd les 8 000 € ?',s:'Un client paie sa cuisine 8 000 €, sur le réseau Visa. Le cuisiniste fait faillite avant de livrer. Le client conteste : l’émetteur le rembourse et ouvre un chargeback.',c:'Touchez celui qui supporte la perte.',type:perte,
+  d:{who:['Le client','L’émetteur de la carte','Le réseau de cartes','L’acquéreur du cuisiniste'],answer:3,path:['L’émetteur rembourse le client','Par le chargeback, il reprend les 8 000 € à l’acquéreur','L’acquéreur se tourne vers le cuisiniste','<b>Il n’y a plus personne en face</b>']},
+  e:'L’acquéreur répond de ses commerçants. C’est pour cela qu’il peut exiger une réserve ou une garantie avant de signer.'}
+]}],
+en:[
+{t:'From payment to payout',d:'The route a sale takes, and what each party earns from it.',M:[
+ {ep:['07','08'],t:'The route of a payment',s:'A customer pays €40 in store. The merchant sends its sales every evening.',c:'Drag the steps into the right order.',type:ordre,
+  d:{steps:['The customer presents their card','The terminal sends an authorisation request','The issuer approves the authorisation request','The terminal displays “Payment approved”','The sale leaves in the evening batch','The merchant receives the money'],start:[3,0,5,2,4,1]},
+  e:'The answer takes about two seconds. The money only arrives after the batch.'},
+ {ep:['07'],t:'The redacted receipt',s:'This is the receipt of a customer who has just paid by card.',c:'Black out the lines the issuer does not receive.',type:ticket,
+  d:{lines:[['Canal Mini Market','',false,'head'],['Wholewheat pasta','€1.90',true,'',1],['Red wine','€8.50',true],['Cat food','€6.60',true],['TOTAL','€17.00',false,'tot',1],['Terminal ID: 04298102','',false,'sm',1],['Paid by chip and PIN','',false,'sm'],['Loyalty points','120',true,'sm',1]]},
+  e:'The authorisation request carries the amount, the merchant, the terminal and how the card was read. It does not carry the basket.'},
+ {ep:['01','07','09'],t:'The switchboard',c:'Transfer each call to the party that can act.',type:fiches,
+  d:{seg:1,opts:['The issuer','The acquirer','The card network'],items:[
+   {who:'A merchant is calling',q:'My customers see a name that isn’t mine on their statement.',a:1,w:'The acquirer registered that name, so the acquirer corrects it.'},
+   {who:'A customer is calling',q:'My card is declined, but I have money in my account.',a:0,w:'The card has its own limits, and the issuer sets them.'},
+   {who:'A merchant is calling',q:'I want to accept UnionPay cards.',a:1,w:'A merchant does not sign with a card network. It goes through its acquirer.'},
+   {who:'A customer is calling',q:'There is a payment I never made.',a:0,w:'The customer reports it to the issuer, and the issuer refunds it.'}]},
+  e:'No call goes to the card network: it deals with issuers and acquirers, not with their customers.'},
+ {ep:['02','04'],t:'The wallet',c:'Tap the only card that generates no interchange.',type:portefeuille,
+  d:{answer:2,cards:[['Visa business','interchange, with no European cap.'],['CB debit','interchange capped at 0.2%, unless the customer and the merchant share the same bank.'],['American Express','no interchange when American Express is both issuer and acquirer.'],['Mastercard credit','interchange capped at 0.3% for a European consumer card.']]},
+  e:'Interchange goes from the acquirer to the issuer. When they are the same company, there is no reason for it.'},
+ {ep:['02','10'],t:'Follow the €100',s:'A customer pays €100 in store with a French debit card.',c:'Give each party the amount it ends up with.',type:cent,
+  d:{rows:[['The merchant','€99.50'],['The issuer','€0.20'],['The acquirer','€0.24'],['The card network','€0.06']],start:[2,3,0,1]},
+  e:'The €0.20 is the interchange: 0.2%, the European cap for debit. With a business card, that cap no longer applies. <span class="hint">Constructed example: the margin and network fees are orders of magnitude.</span>'}
+]},
+{t:'When things go wrong',d:'Disputes, deadlines, and who pays in the end.',M:[
+ {ep:['09'],t:'The life of a dispute',s:'A customer paid online, on the Visa network. The parcel never arrived, and the dispute goes all the way.',c:'Drag the steps into the right order.',type:ordre,
+  d:{steps:['The customer disputes the payment with their bank','The issuer opens a chargeback','The merchant sends its evidence','The issuer maintains its claim','The card network decides'],start:[2,4,1,3,0]},
+  e:'Every step has its own deadline. If the merchant answers too late, it loses the case.'},
+ {ep:['09'],t:'The right evidence',s:'Two customers dispute an online purchase of €180. The seller has to defend itself.',c:'Choose the evidence that answers what the customer says.',type:fiches,
+  d:{opts:['The invoice','The parcel tracking, delivered to their address','The 3-D Secure authentication of the payment'],items:[
+   {who:'First customer',q:'I never received the parcel.',a:1,w:'The invoice and the authentication prove the purchase, which the customer does not dispute.'},
+   {who:'Second customer',q:'I’m not the one who paid.',a:2,w:'It shows that the customer approved the payment with their bank. Tracking proves a delivery, not who paid.'}]},
+  e:'Evidence can be true and still be useless. It has to answer the reason for the dispute.'},
+ {ep:['05','09'],t:'The longer of the two',c:'Click the action with the longer deadline.',type:duel,
+  d:{rounds:[
+   {s:'A payment the customer did not make',o:[['The issuer refunds, once the fraud is reported','1 business day'],['The customer reports the fraud','13 months']],a:1,t:'Reporting a fraud: 13 months.',w:'The issuer refunds by the end of the next business day, unless it suspects its own customer of fraud.'},
+   {s:'A purchase paid with Visa and never delivered, counted from the payment',o:[['Disputing a kitchen due in 3 months','about 7 months'],['Disputing a parcel due in 3 days','about 4 months']],a:0,t:'Disputing the kitchen: about 7 months.',w:'The 120 days start on the expected delivery date. Visa sets a cap: 540 days after the payment is processed.'},
+   {s:'The customer goes to their bank',o:[['Disputing a parcel that never arrived','120 days'],['Reporting a payment they did not make','13 months']],a:1,t:'Reporting a payment they did not make: 13 months.',w:'This deadline starts at the debit. For the parcel, the 120 days start on the expected delivery date.'}]},
+  e:'The deadline depends on the reason, and on the date the count starts.'},
+ {ep:['03','09','10'],t:'The law or the network?',c:'Some rules come from the law, others from the card network. Swipe the card left for the law, right for the network.',type:swipe,
+  d:{bins:['The law','The network'],cards:[
+   ['The customer can choose between CB and Visa on their card',0,'This is the European IFR regulation.'],
+   ['The amount of the network fees',1,'No European text caps them.'],
+   ['The chargeback for a parcel that never arrived',1,'Visa and Mastercard provide for it, CB does not.'],
+   ['The one-business-day deadline to refund a victim of fraud',0,'This is PSD2, written into French law. The fraud chargeback is settled between the issuer and the acquirer.']]},
+  e:'The law sets what the issuer owes its customer. The card network sets what the issuer can take back from the acquirer.'},
+ {ep:['05'],t:'Who loses the €8,000?',s:'A customer pays €8,000 for a kitchen, on the Visa network. The kitchen company goes bankrupt before delivering. The customer disputes the payment: the issuer refunds them and opens a chargeback.',c:'Tap the party that bears the loss.',type:perte,
+  d:{who:['The customer','The card issuer','The card network','The kitchen company’s acquirer'],answer:3,path:['The issuer refunds the customer','Through the chargeback, it takes the €8,000 back from the acquirer','The acquirer turns to the kitchen company','<b>There is no one left to pay</b>']},
+  e:'The acquirer answers for its merchants. That is why it can require a reserve or a guarantee before signing.'}
+]}]};
+
+let P=D.fr;
+const ms=[null,null];
+let part=0,i=-1,res=[[],[]],time=['',''],t0=0;
+const pts=p=>res[p].reduce((a,b)=>a+b,0),grid=p=>res[p].map(r=>['🟥','🟨','🟩'][r]).join(''),full=p=>res[p].length===P[p].M.length;
+function prog(){const p=el('div','prog');P[part].M.forEach((_,k)=>p.append(el('i',res[part][k]!=null?'p'+res[part][k]:k===i?'cur':'')));return p}
+const start=p=>{part=p;i=0;res[p]=[];time[p]='';t0=Date.now();PDT.track('ep_start',{part:p+1});play()};
+const setLang=l=>{lang=l;P=D[l];document.documentElement.lang=l;document.title=u('title')};
+function cover(){i=-1;app.innerHTML='';window.scrollTo(0,0);
+  app.append(Object.assign(el('a','home',u('all')),{href:u('allHref')}),Object.assign(el('a','home alt','',),{href:u('altHref'),textContent:u('alt'),hreflang:lang==='fr'?'en':'fr',lang:lang==='fr'?'en':'fr'}),el('p','mono',u('kick')),el('h1','',u('h1')),el('p','',u('intro')));
+  P.forEach((x,p)=>app.append(btn('part',`<span class="mono">${u('part')} ${p+1} · ${x.M.length} ${u('games')}</span><b>${x.t}</b>${x.d}<br>${full(p)?`<span class="grid">${grid(p)}</span> <span class="st">${pts(p)} / 10 · ${u('again')}</span>`:`<span class="st">${u('start')}</span>`}`,()=>start(p))));
+  const h=el('p','hint',u('rule'));h.style.marginTop='14px';app.append(h)}
+function play(){app.innerHTML='';window.scrollTo(0,0);PDT.screen('p'+(part+1)+'j'+(i+1));const M=P[part].M,m=M[i],h=el('h2','',m.t);h.tabIndex=-1;
+  app.append(el('p','mono',`${u('part')} ${part+1} · ${u('game')} ${i+1} / ${M.length}`),prog(),h,...(m.s?[el('p','',m.s)]:[]),el('p','do',m.c));h.focus({preventScroll:true});
+  const box=el('div');app.append(box);
+  m.type(box,m.d,err=>{const s=err===0?2:err===1?1:0;res[part][i]=s;PDT.track('quiz_answer',{quiz:part*5+i,choice:s,correct:s===2});app.querySelector('.prog').replaceWith(prog());
+    const fb=el('div','fb pop',`<b class="t">${u('res')[s]}</b><p>${m.e}</p><p class="hint">${u('read')} ${m.ep.map(epLink).join(', ')}</p>`);
+    const nx=btn('go',i<M.length-1?u('next'):u('see'),()=>{i++;i<M.length?play():end()});app.append(fb,nx);
+    nx.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth',block:'nearest'})})}
+function end(){app.innerHTML='';window.scrollTo(0,0);const p=part,o=1-p,M=P[p].M;
+  if(!time[p]){ms[p]=Date.now()-t0;const s=Math.round(ms[p]/1000);time[p]=Math.floor(s/60)+' min '+String(s%60).padStart(2,'0')}
+  const s=pts(p),both=full(o);PDT.screen('score'+(p+1));PDT.complete({part:p+1,score:s,totalMs:ms[p]});const v=u('ver')[s<=4?0:s<=7?1:2];
+  const txt=`Paiement Décrypté · ${u('h1')} · ${both?pts(0)+pts(1)+'/20':`${u('part').toLowerCase()} ${p+1} · ${s}/10`}\n${both?grid(0)+'\n'+grid(1):grid(p)}\n${u('url')}`;
+  const w=el('div','end');app.append(w);w.append(el('p','mono',`${u('part')} ${p+1} · ${time[p]}`),el('div','score',`${s}<small> / 10</small>`),el('div','grid',grid(p)),el('p','',v));
+  if(both)w.append(el('p','',`<b>${u('whole')} ${pts(0)+pts(1)} / 20</b>`));
+  const miss=[...new Set(M.flatMap((m,k)=>res[p][k]===2?[]:m.ep))].sort();if(miss.length)w.append(el('p','',u('read')+' '+miss.map(epLink).join(', ')));
+  if(!both)w.append(btn('go',`${u('part')} ${o+1}${u('col')} ${P[o].t}`,()=>start(o)));
+  const copy=btn('go'+(both?'':' alt'),u('copy'),()=>{PDT.track('share',{score:s});const fail=()=>{copy.textContent=u('nocopy');w.append(el('p','mono',txt.replace(/\n/g,'<br>')))};
+    navigator.clipboard?navigator.clipboard.writeText(txt).then(()=>copy.textContent=u('copied'),fail):fail()});
+  w.append(copy,btn('go alt',u('home'),cover),kit())}
+function kit(){const k=el('div','kit',`<b>${u('kitT')}</b><form novalidate><input type="email" name="email_address" placeholder="${u('kitP')}" aria-label="Email" required autocomplete="email" inputmode="email"><button type="submit">${u('kitB')}</button></form><p class="ok" role="status"></p><p>${u('kitN')}</p>`),f=k.querySelector('form');
+  if(lang==='en')Object.assign(f.dataset,{kitForm:'9773354',sending:'Sending…',sent:'Sent ✓',msgInvalid:'Enter a valid email address.',msgRejected:'Sign-up failed, check the address and try again.',msgNetwork:'Could not send, check your connection and try again.'});
+  if(window.PDSubscribe)PDSubscribe.bind(f,(ok,msg)=>{k.querySelector('.ok').textContent=ok?u('kitOk'):(msg||u('kitKo'));if(ok)PDT.track('subscribe_ok')});return k}
+PDT.track('page_open');setLang(document.documentElement.lang);cover();
+</script>
+</body>
+</html>
